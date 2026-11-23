@@ -5,6 +5,10 @@
 > **Note — commit messages:** After each group of modifications or each feature added, always provide a **one-line GitHub commit message** (Conventional-Commits style, e.g. `docs: ...`, `fix: ...`, `chore: ...`).
 >
 > **Never put `!` in a commit message** — not as the breaking-change marker (`feat!: ...`), not anywhere else. In an interactive bash, `!` inside double quotes triggers history expansion, so `git commit -m "feat!: ..."` aborts with `bash: !: unrecognized history modifier`. Signal a breaking change with an uppercase `BREAKING CHANGE:` line in the commit body instead, and keep the subject line free of `!`.
+>
+> **Always sign commits** — every commit must be signed with `-S`, both the commands you suggest to the user (`git commit -S -m "..."`) and any commit you make yourself. If signing fails (no key configured, agent locked, `gpg failed to sign the data`), stop and report it; never fall back to an unsigned commit or to `--no-gpg-sign`.
+>
+> **Make proposed commands survive copy-paste** — a long one-line `git add … && git commit …` gets wrapped by the terminal, and the copied text then holds a real line break. Bash runs each line as its own command: the first `git add` stages part of the files, the next line starts with a file path that bash tries to execute (`bash: README.md: Permission denied`), and the commit never runs. When a command lists more than two or three paths, put one path per line ending with ` \` and end the `git add` line with `&& \`, so a break falls where the shell expects one. Keep the commit message itself on one line.
 
 > **Note — no tool names in the changelog:** never name an assistant tool, skill or slash command in `CHANGELOG.md`. The changelog records what changed in *this project*, for readers who have no idea what tooling produced it. A line ending "the `<some-skill>` skill gained the corresponding check" documents the author's toolbox rather than the release, and it rots independently of the repository — the tool can be renamed or deleted, leaving a dangling reference to something the reader could never have seen. Describe the change and its effect; if the tooling matters, record it in the audit or analysis report instead.
 >
@@ -36,6 +40,11 @@ Nothing here is compiled, deployed or tested — the deliverables are Markdown d
 ```
 README.md                     the main deliverable: CMTAT vs 6 stablecoins, 10 sections, 6 comparison tables
 stablecoin-doc-issue.md       14 documented errors in CMTAT's own doc/technical/stablecoin.md, with suggested fixes
+CHANGELOG.md                  release history of the analysis (SemVer applies to the documents, not code)
+doc/
+├── script/convert_links_for_pdf.sh   rewrites relative links to pinned GitHub links before PDF export
+└── specification/            cover page (.odg/.pdf) and archived PDF releases
+draft/                        local, git-ignored working notes (see below)
 vendor-stablecoins/
 ├── README.md                 per-directory guide to each vendored stablecoin and its main files
 ├── SUMMARY.md                stablecoin-to-stablecoin comparison (no CMTAT focus)
@@ -66,6 +75,8 @@ cmtat/
 Versions above are the pins recorded in the index; `git submodule status` is authoritative, and `README.md` §1 carries the same pins with commits and dates.
 
 **This layout deliberately does not appear in `README.md`.** That file is published as a standalone PDF, read without the repository around it, so a directory tree would describe something the reader cannot see. Keep repo-structure documentation here.
+
+**`draft/`** — local, git-ignored folder for working notes and scratch files (feedback, plans, review redlines). Put drafts there, never at the root; never cite a `draft/` file from a committed file (deliverables, changelog), since readers of the repository cannot open it.
 
 ## Where the evidence lives
 
