@@ -43,6 +43,8 @@ Applies the external review of v0.1.0.
 - Headings renamed: §1.2 "Third-party dependencies", §1.3 "Reviewed stablecoins", §2 "Implications: Light cannot use the companion contracts", §3 "The CMTA stack", §3.1 "What Light contains"; the §3 project table's column "What it owns" becomes "Description" and §10.4's "Cost of fixing it" becomes "Solution via CMTAT".
 - "CMTA stack" and "CMTA ecosystem" are used consistently for the token together with its companion projects, since "CMTAT" alone names the token.
 - Table cells that do not apply now read "N.A." instead of "—", and the symbol legend defines it; USDT's empty Roles cell now reads "single `owner`".
+- "Variant" becomes "deployment version" for CMTAT builds; CMTAT-ACE and SnapshotEngine builds, which are not CMTAT deployment versions, are called builds or contracts.
+- Em dashes used as parentheticals inside a sentence are replaced by colons, commas, semicolons or brackets; the dash remains only between a label and its description.
 - "Out-of-band" is replaced by an explicit statement that the cross-chain stablecoins obtain deterministic addresses, if at all, through off-chain deployment processes.
 
 ## [0.1.0] - 2026-08-27
