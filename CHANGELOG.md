@@ -23,6 +23,28 @@ See [https://semver.org](https://semver.org)
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+## [0.2.0] - Unreleased
+
+Applies the external review of v0.1.0.
+
+### Fixed
+
+- `README.md` §4 no longer calls ERC-3009 "the one signature standard both Circle and Paxos ship": both also ship ERC-2612 `permit`.
+- `README.md` §6 states the EURR policy-cycle risk precisely.
+  - `_validateParentPolicy` blocks a policy naming itself as its parent but not a longer loop, and `isAuthorized` only climbs to the parent for an address not listed in the current policy.
+  - A cycle therefore exhausts gas only for addresses listed in none of its policies — under a blacklist, nearly every holder — rather than failing every transfer, as v0.1.0 stated.
+- `README.md` §6 describes ACE Lite as *replacing* the RuleEngine with the PolicyEngine; the v0.1.0 wording ("swaps the RuleEngine for the PolicyEngine") was misread in review as the reverse.
+- `README.md` §8 says Monerium *could* use a beacon and Paxos *could not*; "Monerium qualifies" was misread in review as Monerium already having fleet upgrades.
+
+### Changed
+
+- New title, "Using CMTAT for Stablecoin Issuance", with a subtitle naming the seven issuers, Bridge included.
+- The prose moves to a more formal register throughout, following the review: each section opens with a full sentence, run-in heads end with a colon, and "here" becomes "reviewed" where it refers to the stablecoins.
+- Headings renamed: §1.2 "Third-party dependencies", §1.3 "Reviewed stablecoins", §2 "Implications: Light cannot use the companion contracts", §3 "The CMTA stack", §3.1 "What Light contains"; the §3 project table's column "What it owns" becomes "Description" and §10.4's "Cost of fixing it" becomes "Solution via CMTAT".
+- "CMTA stack" and "CMTA ecosystem" are used consistently for the token together with its companion projects, since "CMTAT" alone names the token.
+- Table cells that do not apply now read "N.A." instead of "—", and the symbol legend defines it; USDT's empty Roles cell now reads "single `owner`".
+- "Out-of-band" is replaced by an explicit statement that the cross-chain stablecoins obtain deterministic addresses, if at all, through off-chain deployment processes.
+
 ## [0.1.0] - 2026-08-27
 
 First release.
