@@ -25,7 +25,7 @@ See [https://semver.org](https://semver.org)
 
 ## [0.2.0] - Unreleased
 
-Applies the external review of v0.1.0.
+Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0.
 
 ### Fixed
 
@@ -36,7 +36,20 @@ Applies the external review of v0.1.0.
 - `README.md` §6 describes ACE Lite as *replacing* the RuleEngine with the PolicyEngine; the v0.1.0 wording ("swaps the RuleEngine for the PolicyEngine") was misread in review as the reverse.
 - `README.md` §8 says Monerium *could* use a beacon and Paxos *could not*; "Monerium qualifies" was misread in review as Monerium already having fleet upgrades.
 
+### Added
+
+- `README.md` §3.1 states that Light is not fully conformant with the CMTAT framework: it lacks `terms`, which the CMTAT specification lists among the mandatory functionalities; CMTA plans to add it to Light in v3.4.0. §2 and §10.4 carry the same caveat.
+- `README.md` §5 warns that `RuleMintAllowance` needs CMTAT v3.3: on v3.0.0, the last audited release, `mint` reaches the rules without the minter's address and every mint passes.
+- `README.md` §5 lists `RuleIssuanceCap`, new in Rules v0.7.0: a lifetime cap on cumulative issuance per token, which burns do not restore and which does not bound a single minter.
+
 ### Changed
+
+- The 12 CMTA submodules under `cmtat/` are replaced by one submodule, CMTA's `cmtat-analysis` workspace (`v0.1.0`, `20b8d6b`), which pins them as nested submodules; local paths move to `cmtat/EVM/…`, `cmtat/CMTAT-EXTEND/…`, `cmtat/confidentiality/…` and `cmtat/blockchain/…`.
+  - `git submodule update --init --recursive` now fetches about 30 nested repositories, including standards repositories this analysis does not use.
+- Pinned sources moved forward: CMTAT `v3.3.0-rc3` → `v3.3.0`, RuleEngine `v3.0.0-rc6` → `v3.0.0-rc7`, Rules `v0.6.0` → `v0.7.0`, private-CMTAT-aztec `61f4220` → `v0.5.0`+3 (`531d3ec`); the other CMTA pins are unchanged.
+  - Between the two CMTAT pins the production code changes only in NatSpec and in one `EnumerableSet` call in `HolderListModule` (`at` → `pos`), so every CMTAT claim and cited line holds; the reported sizes of Standard and Permit grow to 22.6 and 23.5 KiB, and Light stays at 11.3 KiB.
+  - RuleEngine's rule loop moves from `RuleEngineBase.sol:166` to `:169`; its behaviour is unchanged.
+  - Rules now has 16 rules; the README quotes none of the restriction codes v0.7.0 renumbered.
 
 - New title, "Using CMTAT for Stablecoin Issuance", with a subtitle naming the seven issuers, Bridge included.
 - The prose moves to a more formal register throughout, following the review: each section opens with a full sentence, run-in heads end with a colon, and "here" becomes "reviewed" where it refers to the stablecoins.

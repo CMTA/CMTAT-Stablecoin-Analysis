@@ -190,4 +190,4 @@ Notable design points: `SafeMath`, `Ownable`, `Pausable` and `BlackList` inlined
 ## See also
 
 * [`SUMMARY.md`](./SUMMARY.md) — feature-by-feature comparison across all of the above, with CMTAT.
-* `../cmtat/` — the CMTAT submodules (CMTAT, CMTAT-Confidential, CMTAT-Factory, CMTAT-LayerZero, RuleEngine, Rules, SnapshotEngine).
+* `../cmtat/` — CMTA's `cmtat-analysis` workspace, holding the CMTAT repositories as nested submodules (`EVM/CMTAT`, `EVM/RuleEngine`, `EVM/Rules`, `EVM/utility/` for CMTAT-Factory and SnapshotEngine, `EVM/cross-chain-bridge/CMTAT-LayerZero`, `confidentiality/CMTAT-Confidential`).

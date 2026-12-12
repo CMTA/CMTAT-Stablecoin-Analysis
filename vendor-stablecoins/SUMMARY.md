@@ -1,6 +1,6 @@
 # Stablecoin feature comparison
 
-Feature-by-feature comparison of the reference implementations vendored in this directory, plus **CMTAT** (`../cmtat/CMTAT`) as the baseline this repository is about.
+Feature-by-feature comparison of the reference implementations vendored in this directory, plus **CMTAT** (`../cmtat/EVM/CMTAT`) as the baseline this repository is about.
 
 Every statement below is taken from the source pinned in this repo — see [`README.md`](./README.md) for the exact commits and file paths. Where the upstream documentation and the code disagree, the **code** wins and the difference is called out.
 
@@ -12,7 +12,7 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 
 | | **CMTAT** | **Circle** USDC/EURC | **Paxos** USDP/USDG/PYUSD/PAXG | **Monerium** EURe/GBPe/USDe/ISKe | **Wyoming** FRNT/wFRNT | **CoinVertible** EURCV/USDCV | **Tether** USDT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Directory | `../cmtat/CMTAT` | `stablecoin-evm` | `paxos-token-contracts` | `monerium-smart-contracts` | `frontier-stable-token` | `cv_eth_0xf4ccc80c…` | `usdt_eth_0xdac17f95…` |
+| Directory | `../cmtat/EVM/CMTAT` | `stablecoin-evm` | `paxos-token-contracts` | `monerium-smart-contracts` | `frontier-stable-token` | `cv_eth_0xf4ccc80c…` | `usdt_eth_0xdac17f95…` |
 | Solidity | 0.8.x | **0.6.12** | 0.8.28 | 0.8.x | 0.8.22 | 0.8.22 | **0.4.17** |
 | Base library | OpenZeppelin 5.x | bespoke | OZ 5.x (upgradeable) | OZ 5.0.0 (upgradeable) | OZ upgradeable + Fireblocks ERC-20F | OZ 4.x (upgradeable) | none (inlined) |
 | Upgrade pattern | proxy-agnostic (UUPS via factory) | transparent admin proxy | UUPS + legacy admin proxy | UUPS (ERC-1967) | UUPS | UUPS, 2-step authorization | ❌ — `deprecate()` call forwarding |

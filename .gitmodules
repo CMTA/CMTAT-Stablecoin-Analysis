@@ -10,9 +10,6 @@
 [submodule "vendor/frontier-stable-token"]
 	path = vendor-stablecoins/frontier-stable-token
 	url = https://github.com/wyostable/frontier-stable-token
-[submodule "cmtat/CMTAT"]
-	path = cmtat/CMTAT
-	url = https://github.com/CMTA/CMTAT
 [submodule "cmtat/CMTAT-Confidential"]
 	path = cmtat/CMTAT-Confidential
 	url = https://github.com/CMTA/CMTAT-Confidential
@@ -49,3 +46,6 @@
 [submodule "cmtat/CMTAT-Tezos-FA2"]
 	path = cmtat/CMTAT-Tezos-FA2
 	url = https://github.com/CMTA/CMTAT-Tezos-FA2
+[submodule "cmtat-analysis"]
+	path = cmtat
+	url = https://github.com/CMTA/cmtat-analysis

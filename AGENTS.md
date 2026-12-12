@@ -31,7 +31,7 @@ Nothing here is compiled, deployed or tested — the deliverables are Markdown d
 - **Every claim must be traced to the pinned source.** Upstream documentation is *not* an acceptable source — CMTAT's own `doc/technical/stablecoin.md` contains 14 verified errors, catalogued in `stablecoin-doc-issue.md`. When a document and the code disagree, the code wins and the discrepancy gets recorded.
 - **State non-verification explicitly.** Claims that could not be checked against the tree (contract sizes, tokens not vendored here such as Benji and BUIDL) belong in a "Not verified" section, never asserted inline.
 - **The three CMTAT columns.** Comparison tables split CMTAT into `Light` / `CMTAT` / `Companion` because the features are not co-located: `Light` is the stablecoin-oriented variant (`0_CMTATBaseCore`, 11.3 KiB); `CMTAT` is any heavier variant; `Companion` is a separate CMTA project extending the token (RuleEngine, Rules, SnapshotEngine, CMTAT-Factory, CMTAT-LayerZero, CMTAT-ACE, CMTAT-CCIP).
-- **Light cannot reach most companions.** `ValidationModuleRuleEngine` enters the inheritance chain at `3_CMTATBaseRuleEngine`; Light stops at level 0, so it has no `setRuleEngine` and therefore no access to RuleEngine, any of the 15 rules, or SnapshotEngine. CMTAT-Factory is the only companion Light can definitely use.
+- **Light cannot reach most companions.** `ValidationModuleRuleEngine` enters the inheritance chain at `3_CMTATBaseRuleEngine`; Light stops at level 0, so it has no `setRuleEngine` and therefore no access to RuleEngine, any of the 16 rules, or SnapshotEngine. CMTAT-Factory is the only companion Light can definitely use.
 - **`forcedBurn` and `forcedTransfer` never coexist.** `forcedBurn` is defined in `0_CMTATBaseCore` (Light only); `forcedTransfer` and `freezePartialTokens` come from `ERC20EnforcementModule` in `0_CMTATBaseCommon` (every variant *except* Light).
 - **Etherscan dumps are named `<token>_eth_<address>_code`,** except `eurr/`, which groups two such directories (the token and its `AuthRegistry`) under one folder — where the address is the *implementation* contract the source came from, not the proxy users interact with — `cv_eth_0xf4ccc80c…` is CoinVertible's implementation, whose proxy is `0x5422374B…`. The download tool named both directories after the wrong token and they were renamed by hand, so confirm content when re-downloading rather than trusting the generated name.
 
@@ -57,22 +57,23 @@ vendor-stablecoins/
 └── usdt_eth_0xdac17f95…_code/  [Etherscan dump] Tether USDT (TetherToken.sol, Solidity 0.4.17)
 vendor-chainlink/
 └── chainlink-ace/            [submodule] Chainlink ACE PolicyEngine + policy library (v1.2.0+1) — the policies CMTAT-ACE attaches
-cmtat/
-├── CMTAT/                    [submodule] the token standard (v3.3.0-rc3) — variants in contracts/deployment/
-├── CMTAT-ACE/                [submodule] Chainlink ACE policy-engine token builds, Lite / Standard (v0.3.0)
-├── CMTAT-CCIP/               [submodule] Foundry scripts for Chainlink CCIP token pools, no contracts (untagged)
-├── CMTAT-Confidential/       [submodule] Zama FHE confidential variant (v1.0.0)
-├── CMTAT-Factory/            [submodule] CREATE2 factories, Transparent / UUPS / Beacon (v0.5.0)
-├── CMTAT-LayerZero/          [submodule] LayerZero V2 OFT adapters, ERC-7802 and ERC-3643 (v0.2.0+1)
-├── CMTAT-Solana/             [submodule] specification for a CMTAT-compliant Solana token (v1.0.0) — docs, no code
-├── CMTAT-Tezos-FA2/          [submodule] CMTAT on Tezos FA2, SmartPy (v1.0, 2023 — predates CMTAT v3)
-├── private-CMTAT-aztec/      [submodule] private CMTAT on Aztec, written in Noir — unaudited prototype
-├── RuleEngine/               [submodule] external transfer-restriction controller (v3.0.0-rc6)
-├── Rules/                    [submodule] the 15 pluggable rules used by RuleEngine (v0.6.0)
-└── SnapshotEngine/           [submodule] on-chain ERC-20 snapshots (v0.5.0)
+cmtat/                        [submodule] CMTA/cmtat-analysis v0.1.0 — CMTA's workspace, every CMTA repository as a nested submodule
+├── EVM/
+│   ├── CMTAT/                the token standard (v3.3.0) — deployment versions in contracts/deployment/
+│   ├── CMTAT-v3.0.0/         the last audited release (v3.0.0), for version comparisons
+│   ├── RuleEngine/           external transfer-restriction controller (v3.0.0-rc7)
+│   ├── Rules/                the 16 pluggable rules used by RuleEngine (v0.7.0)
+│   ├── utility/              CMTAT-Factory (v0.5.0), SnapshotEngine (v0.5.0), plus DebtEngine, DocumentEngine, IncomeVault, CMTAT-Foundry
+│   ├── cross-chain-bridge/   CMTAT-LayerZero (v0.2.0+1), CMTAT-CCIP (untagged, Foundry scripts only)
+│   ├── archive/              older CMTAT and RuleEngine releases — not used here
+│   └── standard/ERCs/        ethereum/ERCs — not used here
+├── CMTAT-EXTEND/             CMTAT-ACE (v0.3.0, Chainlink ACE token builds, Lite / Standard), CMTAT-FIX
+├── confidentiality/          CMTAT-Confidential (v1.0.0, Zama FHE), private-CMTAT-aztec (v0.5.0+3, Noir, unaudited), CMTAT-Canton
+├── blockchain/               CMTAT-Solana (v1.0.0, specification, no code), CMTAT-Tezos-FA2 (v1.0+1, 2023), CMTAT-Cardano, standards
+└── cmta_document/            CMTA standard documents (PDF)
 ```
 
-Versions above are the pins recorded in the index; `git submodule status` is authoritative, and `README.md` §1 carries the same pins with commits and dates.
+Versions above are the pins recorded in the indexes; `git submodule status --recursive` is authoritative, and `README.md` §1 carries the same pins with commits and dates.
 
 **This layout deliberately does not appear in `README.md`.** That file is published as a standalone PDF, read without the repository around it, so a directory tree would describe something the reader cannot see. Keep repo-structure documentation here.
 
@@ -80,17 +81,18 @@ Versions above are the pins recorded in the index; `git submodule status` is aut
 
 ## Where the evidence lives
 
-- **CMTAT inheritance chain:** `cmtat/CMTAT/contracts/modules/[0-8]_CMTATBase*.sol` — the digit is the level, and it decides which deployment variant gets which module.
-- **CMTAT deployment variants:** `cmtat/CMTAT/contracts/deployment/` — `light/`, `permit/`, `allowlist/`, `snapshot/`, `ERC1363/`, `ERC7551/`, `holderList/`, `debt/`, plus `CMTATStandardStandalone.sol`, `CMTATStandardUpgradeable.sol`, `CMTATUpgradeableUUPS.sol`.
-- **The rule catalogue:** `cmtat/Rules/README.md` §"The rules" — 15 rules with their ERC-1404 restriction codes.
-- **The ACE policy catalogue:** `vendor-chainlink/chainlink-ace/packages/policy-management/src/policies/` holds the policy sources; `cmtat/CMTAT-ACE/README.md` §"Compliance Policies" maps them to CMTAT selectors. Which address a policy keys on depends on the **extractor** configured for that selector (`cmtat/CMTAT-ACE/contracts/modules/chainlink-ace/custom/`), so read the extractor before asserting what a policy bounds.
-- **Upstream comparison under review:** `cmtat/CMTAT/doc/technical/stablecoin.md` and the tokenized-fund table at `cmtat/CMTAT/doc/README.md:267`.
+- **CMTAT inheritance chain:** `cmtat/EVM/CMTAT/contracts/modules/[0-8]_CMTATBase*.sol` — the digit is the level, and it decides which deployment variant gets which module.
+- **CMTAT deployment variants:** `cmtat/EVM/CMTAT/contracts/deployment/` — `light/`, `permit/`, `allowlist/`, `snapshot/`, `ERC1363/`, `ERC7551/`, `holderList/`, `debt/`, plus `CMTATStandardStandalone.sol`, `CMTATStandardUpgradeable.sol`, `CMTATUpgradeableUUPS.sol`.
+- **The rule catalogue:** `cmtat/EVM/Rules/README.md` §"The rules" — 16 rules with their ERC-1404 restriction codes.
+- **The ACE policy catalogue:** `vendor-chainlink/chainlink-ace/packages/policy-management/src/policies/` holds the policy sources; `cmtat/CMTAT-EXTEND/CMTAT-ACE/README.md` §"Compliance Policies" maps them to CMTAT selectors. Which address a policy keys on depends on the **extractor** configured for that selector (`cmtat/CMTAT-EXTEND/CMTAT-ACE/contracts/modules/chainlink-ace/custom/`), so read the extractor before asserting what a policy bounds.
+- **Upstream comparison under review:** `cmtat/EVM/CMTAT/doc/technical/stablecoin.md` and the tokenized-fund table in `cmtat/EVM/CMTAT/doc/README.md` §"CMTAT for tokenized market funds".
 - **Version pins:** `git submodule status`, and the table in `README.md` §2.
 
 ## Common commands
 
 ```bash
-git submodule update --init --recursive          # populate cmtat/ and vendor-stablecoins/ (required before any analysis)
+git submodule update --init --recursive          # populate cmtat/ and vendor-stablecoins/ (required before any analysis; cmtat/ pulls ~30 nested repositories)
+git submodule status --recursive                 # nested pins, including cmtat/EVM/CMTAT, RuleEngine and Rules
 git submodule status                             # authoritative version pins for README.md section 2
 git -C vendor-stablecoins/<name> log -1 --format='%h %ad'    # date a specific vendored source
 ```
