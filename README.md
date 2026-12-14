@@ -150,6 +150,31 @@ CMTAT is deliberately structured along two axes, and the tables below follow tha
   * Two companion projects do exactly this: `SnapshotEngine`'s in-token contracts and every `CMTAT-ACE` build are third-party assemblies of CMTAT base contracts.
 * None of the seven reviewed stablecoins is factored in such a way. Each is a fixed inheritance chain and adding a feature requires editing the token.
 
+How each companion project attaches to the token, and which ones a Light deployment can reach:
+
+```mermaid
+flowchart LR
+    TOK["CMTAT token<br/>heavier deployment version"]
+    LIGHT["CMTAT Light"]
+    RE["RuleEngine"]
+    RULES["Rules<br/>17 rule contracts"]
+    SE["SnapshotEngine"]
+    FAC["CMTAT-Factory"]
+    LZ["CMTAT-LayerZero adapters"]
+    CCIP["CMTAT-CCIP token pools"]
+    ACE["CMTAT-ACE<br/>separate token build"]
+    PE["Chainlink ACE PolicyEngine"]
+    TOK -->|"setRuleEngine"| RE
+    RE -->|"setRules"| RULES
+    TOK -->|"setSnapshotEngine"| SE
+    FAC -->|"deploys, CREATE2"| TOK
+    FAC -->|"deploys, CREATE2"| LIGHT
+    LZ -->|"granted mint and burn rights"| TOK
+    LZ -.->|"fallback adapter, untested"| LIGHT
+    CCIP -->|"ERC-7802 and CCIPModule"| TOK
+    ACE -->|"routes protected calls"| PE
+```
+
 | Project name | Description | Bound to the token by | Light? |
 | --- | --- | --- | --- |
 | **CMTAT** | ERC-20, mint/burn, pause, address freeze, forced burn/transfer, RBAC, deactivation, documents, cross-chain entry points | N.A. (it *is* the token) | N.A. |
@@ -254,6 +279,26 @@ Circle, Paxos and Monerium each limit the exposure arising from a single comprom
   * *Different subject:* It keys on an address supplied by the extractor, and for `mint(address,uint256)` the shipped `MintBurnExtractor` exports the **recipient**, never the caller. Attaching it to `mint` caps how much each address can receive per period, not how much a minter can issue; bounding the minter requires a custom extractor.
   * *Different mechanics:* `VolumeRatePolicy` uses a fixed tumbling period (`block.timestamp / timePeriodDuration`); Paxos's `RateLimit.sol` is a continuously refilling bucket (`refillPerSecond`), which never restores a full allowance at a boundary.
 
+Why `RuleMintAllowance` needs CMTAT v3.3: the rule debits a minter's quota only when the token passes the minter's address down to it.
+
+```mermaid
+sequenceDiagram
+    participant M as Minter
+    participant T as CMTAT token
+    participant E as RuleEngine
+    participant R as RuleMintAllowance
+    Note over M,R: CMTAT v3.3.0
+    M->>T: mint(to, value)
+    T->>E: transferred(minter, address(0), to, value)
+    E->>R: transferred(minter, address(0), to, value)
+    R->>R: debit the minter's quota, revert if exceeded
+    Note over M,R: CMTAT v3.0.0
+    M->>T: mint(to, value)
+    T->>E: transferred(address(0), to, value)
+    E->>R: transferred(address(0), to, value)
+    R->>R: 3-argument path, no quota debited
+```
+
 ## 6. Compliance & enforcement
 
 The baseline compliance features are freezing, pausing, seizure and transfer screening. USDT, a lightweight stablecoin, provides these baseline compliance features, as does Light's in-token model, which mirrors USDT's.
@@ -290,6 +335,27 @@ Additional compliance features are found in `Rules`: shared blacklists, sanction
 * **Monerium and Wyoming each have one hook**, swappable but not stackable: Monerium's `IValidator`, repointed with `setValidator` ([`Token.sol:111`](https://github.com/monerium/smart-contracts/blob/514bee7548e754012ee97bb9b9043cb5f3408292/src/Token.sol#L111)), and Wyoming's `accessRegistry.hasAccess(account, sender, msgData)` ([`FrontierERC20F.sol:67`](https://github.com/wyostable/frontier-stable-token/blob/f8aa1401912694fd019cf7b300440255b75850be/contracts/FrontierERC20F.sol#L67)). Adding a second kind of check requires writing it into the single contract to which the hook points.
 * **EURR is most similar to CMTAT's model:** EURR's registry is `immutable`, so the contract itself cannot be swapped, only the policy id the token queries. Its `parentPolicyId` chain composes hierarchically, but the links must share a type and `isAuthorized` resolves a single membership question through them; it is a fallback lookup, not several kinds of check evaluated in turn.
 
+
+One transfer check, five designs:
+
+```mermaid
+flowchart TB
+    subgraph S1["In-token only: Light, USDT"]
+        A1["transfer"] --> A2["frozen or blacklisted address?<br/>checked inside the token"]
+    end
+    subgraph S2["Ordered rule list: CMTAT with RuleEngine"]
+        B1["transfer"] --> B2["RuleEngine"] --> B3["rule 1, rule 2 ... rule n<br/>first non-zero code rejects"]
+    end
+    subgraph S3["Single hook: Monerium, Wyoming"]
+        C1["transfer"] --> C2["one validator or access registry<br/>swappable, not stackable"]
+    end
+    subgraph S4["Policy-id registry: EURR"]
+        D1["transfer"] --> D2["AuthRegistry.isAuthorized(policyId, address)<br/>parent chain of the same type"]
+    end
+    subgraph S5["Per-selector policies: CMTAT-ACE"]
+        E1["protected call"] --> E2["PolicyEngine<br/>ordered policies per function selector"]
+    end
+```
 
 **CMTAT has three compliance architectures:** Beyond in-token enforcement and the RuleEngine, `CMTAT-ACE` routes protected calls through Chainlink's ACE `PolicyEngine`, where compliance is a list of policies attached per function selector and changed by governance rather than by upgrade. Two builds are available:
 
@@ -489,7 +555,26 @@ The table below lists the features absent from every CMTAT deployment version **
 
 ### 10.4 Practical conclusion for a stablecoin issuer
 
+> **A starting point, not a prescription.** The deployment versions and configurations proposed in this section reflect the code pinned in this repository and the criteria applied in this analysis.
+>
+> * **They may change.** CMTAT and its companion projects evolve: `terms` is planned for Light in v3.4.0, and RuleEngine and Rules are being audited. New standards, market practices or regulatory requirements may also call for different choices.
+> * **They depend on the use case and the jurisdiction.** The right configuration follows from the token's purpose, its holders, the chains it runs on and the legal and regulatory regime that applies to the issuer.
+> * **They are not legal or regulatory advice.** Each issuer remains responsible for its own legal, regulatory and technical assessment, including a security review of the code it deploys.
+
 CMTAT offers **Light** to issuers who want a minimal contract rather than the full feature set and recommends it for stablecoins. Light omits features by design; the relevant question is therefore whether a given stablecoin requires any of them.
+
+```mermaid
+flowchart TD
+    Q{"Beyond freeze, pause and burning a frozen balance,<br/>does the token need ..."}
+    Q -->|"nothing more"| L["Light"]
+    Q -->|"minter limits, shared blacklists,<br/>sanctions or identity screening"| R["Standard or Permit<br/>+ RuleEngine + Rules"]
+    Q -->|"cross-chain mint and burn"| X["deployment version with ERC-7802<br/>+ CMTAT-LayerZero or CMTAT-CCIP"]
+    Q -->|"ERC-2612 permit"| P["Permit deployment version<br/>forfeits ERC-2771"]
+    Q -->|"forced transfer to a recovery address,<br/>or terms on-chain before v3.4.0"| N["any non-Light deployment version"]
+    Q -->|"compliance changed by governance,<br/>per function"| A["CMTAT-ACE build"]
+```
+
+The needs combine: each one moves the token off Light, and one heavier deployment version can carry several of them, except that Permit cannot carry ERC-2771.
 
 **Where Light is sufficient:** for a single-chain, non-yield-bearing fiat token whose compliance need is "freeze an address and, if ordered, destroy its balance", Light matches USDT's model and adds:
 

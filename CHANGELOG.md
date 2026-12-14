@@ -61,6 +61,14 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Added
 
+- `README.md` §10.4 opens with a note that the proposed configurations are a starting point: they may change as CMTAT and the ecosystem evolve, depend on the use case and the jurisdiction, and are not legal or regulatory advice.
+
+- `README.md` gains four Mermaid diagrams.
+  - §3: how each companion project attaches to the token, and which ones Light can reach.
+  - §5: the mint call sequence on CMTAT v3.3.0 and v3.0.0, showing why `RuleMintAllowance` needs v3.3.
+  - §6: one transfer check in the five compliance designs compared.
+  - §10.4: which deployment version a stablecoin issuer's needs lead to.
+
 - `README.md` states how the seven stablecoins were chosen: production stablecoins on EVM chains whose contract source is public and whose issuer is regulated or a public body.
 - `README.md` gains a "Possible next steps" section: regulatory mapping, gas benchmarks, more stablecoins, and the follow-up of the Halborn audit of RuleEngine and Rules.
 
