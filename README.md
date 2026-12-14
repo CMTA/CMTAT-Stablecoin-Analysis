@@ -516,7 +516,7 @@ The table below lists the features absent from every CMTAT deployment version **
 | Feature | Who has it | Notes |
 | --- | --- | --- |
 | **ERC-3009 `transferWithAuthorization`** | USDC, Paxos | The main payments-integration gap. Not in any CMTAT deployment version, nor in any of the seven companion projects. **Planned**: CMTA tracks it as a dedicated deployment version in [issue #346](https://github.com/CMTA/CMTAT/issues/346). |
-| **Per-minter rate limiting** | Paxos `RateLimit.sol` | `RuleMintAllowance` is a quota with no time dimension. CMTAT-ACE's `VolumeRatePolicy` is time-based but keys on the mint recipient, not the minter, so bounding a minter needs a custom ACE extractor. |
+| **Per-minter rate limiting** | Paxos `RateLimit.sol` | `RuleMintAllowance` already bounds each minter, as USDC's `minterAllowance` does; what it lacks is the automatic refill over time, so an `ALLOWANCE_OPERATOR_ROLE` holder must top the quota up by transaction. A fixed quota caps what a stolen minter key can issue more tightly than a refilling one. CMTAT-ACE's `VolumeRatePolicy` is time-based but keys on the mint recipient, not the minter, so bounding a minter needs a custom ACE extractor. |
 | **Rescue / salvage of foreign tokens** | USDC, Wyoming | Absent from CMTAT *and* all seven companion projects. |
 | **ERC-1271 `permit` for smart accounts** | USDC, Paxos | CMTAT's `Permit` inherits OpenZeppelin `ERC20Permit`, which verifies with `ECDSA.recover` only, so a smart-account holder cannot sign a `permit`. |
 | **Two-step admin handover on the token** | Paxos (delayed), Monerium, CoinVertible (`accept*Role`, through an upgrade) | `DEFAULT_ADMIN_ROLE` changes hands immediately in every CMTAT deployment version; only the companion contracts have `Ownable2Step` flavours. |
@@ -608,7 +608,7 @@ At 11.3 KiB it is the smallest CMTAT deployment version, though not the smallest
 
 - **None of that configuration is audited.** CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0 each state that they have not been formally audited (§1.1). A Halborn audit of the latest RuleEngine and Rules releases is under way, with fixes planned for January 2027. The audited CMTAT v3.0.0 is no substitute: on it `RuleMintAllowance` lets every mint pass, and `RuleBlacklist`, `RuleSanctionsList` and `RuleERC2980` do not screen the minter or burner, because v3.0.0 sends mint and burn to the rules without the caller's address (§5).
 
-- Several features are not available in any configuration and must be built by the issuer, among them **ERC-3009**, **ERC-1271** `permit` for smart accounts, **per-minter rate limiting**, **foreign-token rescue**, a **two-step admin handover** on the token, and **yield accrual** (full list in §10.2). Only ERC-3009 has a published plan, as a dedicated deployment version in [CMTAT issue #346](https://github.com/CMTA/CMTAT/issues/346).
+- Several features are not available in any configuration and must be built by the issuer, among them **ERC-3009**, **ERC-1271** `permit` for smart accounts, **per-minter rate limiting**, **foreign-token rescue**, a **two-step admin handover** on the token, and **yield accrual** (full list in §10.2). For rate limiting, only the automatic refill is missing: `RuleMintAllowance` already gives each minter a fixed quota. Only ERC-3009 has a published plan, as a dedicated deployment version in [CMTAT issue #346](https://github.com/CMTA/CMTAT/issues/346).
 
 ## Possible next steps
 
