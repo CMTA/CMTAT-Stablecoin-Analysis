@@ -98,7 +98,7 @@ The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstr
 
 Etherscan's verified source covers **implementation** contracts only (one, or two for EURR), not a full repository: there are no tests, scripts or history. See [`vendor/stablecoins/README.md`](./vendor/stablecoins/README.md).
 
-> **This is a snapshot, not the live on-chain state.** Every statement below about a stablecoin describes the source pinned in the table above as at the date shown; the deployed contracts may since have changed.
+> **The deployed contracts may differ from the source read here.** Every statement below about a stablecoin describes the source pinned in the table above as at the date shown.
 >
 > * **Six of the seven stablecoin contracts are behind upgradeable proxies:** transparent for USDC, UUPS for Monerium, Wyoming, CoinVertible and EURR, and both across the Paxos tokens. The implementation served at a given address can be replaced without any change to the repository analysed here.
 > * **USDT is not upgradeable**, but `deprecate()` can redirect every entry point to a successor contract, which is a more far-reaching change than an implementation swap.
@@ -552,7 +552,7 @@ The table below lists the features absent from every CMTAT deployment version **
 
 ### 10.4 Practical conclusion for a stablecoin issuer
 
-> **A starting point, not a prescription.** The deployment versions and configurations proposed in this section reflect the code pinned in this repository and the criteria applied in this analysis.
+> **These configurations are a starting point.** The deployment versions and configurations proposed in this section reflect the code pinned in this repository and the criteria applied in this analysis.
 >
 > * **They may change.** CMTAT and its companion projects evolve: `terms` is planned for Light in v3.4.0, and RuleEngine and Rules are being audited. New standards, market practices or regulatory requirements may also call for different choices.
 > * **They depend on the use case and the jurisdiction.** The right configuration follows from the token's purpose, its holders, the chains it runs on and the legal and regulatory regime that applies to the issuer.
