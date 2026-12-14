@@ -69,8 +69,8 @@ cmtat/                        [submodule] CMTA/cmtat-analysis v0.1.0 — CMTA's 
 │   ├── archive/              older CMTAT and RuleEngine releases — not used here
 │   └── standard/ERCs/        ethereum/ERCs — not used here
 ├── CMTAT-EXTEND/             CMTAT-ACE (v0.3.0, Chainlink ACE token builds, Lite / Standard), CMTAT-FIX
-├── confidentiality/          CMTAT-Confidential (v1.0.0, Zama FHE), private-CMTAT-aztec (v0.5.0+3, Noir, unaudited), CMTAT-Canton
-├── blockchain/               CMTAT-Solana (v1.0.0, specification, no code), CMTAT-Tezos-FA2 (v1.0+1, 2023), CMTAT-Cardano, standards
+├── confidentiality/          CMTAT-Confidential (v1.0.0, Zama FHE), private-CMTAT-aztec (v0.5.0+3, Noir, unaudited), CMTAT-Canton (v0.1.0, Daml, experimental)
+├── blockchain/               CMTAT-Solana (v1.0.0, specification, no code), CMTAT-Tezos-FA2 (v1.0+1, 2023), CMTAT-Cardano (equivalency assessments of the Cardano codebases), cpt-rwa-ch-cmta-reference (Cardano Foundation Aiken contracts on CIP-113, CMTA-recognised for tokenized shares on 2026-10-06), standards
 └── cmta_document/            CMTA standard documents (PDF)
 ```
 
