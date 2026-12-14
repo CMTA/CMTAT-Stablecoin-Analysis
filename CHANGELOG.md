@@ -71,6 +71,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Added
 
+- `README.md` §1.1: the version table lists CMTAT-Canton (`v0.1.0`, experimental), CMTAT-Cardano (`v0.2.0`) and `cpt-rwa-ch-cmta-reference` (`aec81d6`), and §10.3 names the commit CMTA recognised (`36cc71b`, release `1.0.0`) next to the pinned one.
+
 - `README.md` §3 and §10.3: recomposing CMTAT is bounded by the 24 KiB contract-size limit; measured on the deployed bytecode of CMTAT's published v3.3.0 artifacts, Permit has 543 bytes to spare, UUPS 328, DebtEngine 75, ERC-1363 61 and HolderList 48, which is why a feature such as ERC-3009 needs its own deployment version.
 - `README.md` §1.3 and `vendor/stablecoins/README.md` identify EURR and CoinVertible by full proxy address: the Revolut Euro proxy `0x8e9c32A5…e084` is distinct from StablR's euro stablecoin, which uses the same ticker.
 

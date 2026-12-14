@@ -60,6 +60,9 @@ This comparison uses the token standard, the seven companion projects and the FH
 | private-CMTAT-aztec | private CMTAT on the Aztec L2 (**prototype**) | `v0.5.0`+3 | `531d3ec` | 2026-10-05 | N.A. (Noir) |
 | CMTAT-Tezos-FA2 | CMTAT on Tezos, built on the FA2 standard | `v1.0`+1 | `8953de2` | 2023-02-23 | N.A. (SmartPy) |
 | CMTAT-Solana | **specification** for a CMTAT-compliant token on Solana | `v1.0.0` | `f8fdad8` | 2025-12-08 | N.A. (no code) |
+| CMTAT-Canton | CMTAT on Canton (**experimental**) | `v0.1.0` | `e82ab60` | 2026-05-23 | N.A. (Daml) |
+| CMTAT-Cardano | equivalency assessments of the Cardano codebases | `v0.2.0` | `ab8d303` | 2026-09-02 | N.A. (no code) |
+| cpt-rwa-ch-cmta-reference | Cardano Foundation contracts recognised by CMTA for tokenised shares | *(untagged)* | `aec81d6` | 2026-10-07 | N.A. (Aiken) |
 
 The RuleEngine pin is a **release candidate**: its `version()` string reports `3.0.0-rc7`, matching the tag. CMTAT is pinned at the final `v3.3.0` release.
 
@@ -548,7 +551,7 @@ The table below lists the features absent from every CMTAT deployment version **
   * [`cpt-rwa-ch-cmta-reference`](https://github.com/CMTA/cpt-rwa-ch-cmta-reference/tree/aec81d6731b2af6aa64f01c69ae5f350eabaf33b/) — the Cardano Foundation's Aiken contracts (Plutus V3) for programmable asset tokens on CIP-113, whose Swiss profile implements the CMTA framework. On 6 October 2026 CMTA's Expert Committee recognised them as a **Recognized Smart Contract**, usable in lieu of the CMTAT reference implementation for the CMTA Equity Standard and the Tokenized Shares certification mark.
     * The recognition covers tokenised shares only, not debt, and holds per deployment only when four conditions are met, among them the tokenisation terms recorded on-chain.
     * The contracts were audited by No Witness Labs (report of 22 September 2026); the CIP-113 base layer was out of scope and audited separately.
-    * The pinned commit, `aec81d6`, carries the recognised scripts: its `plutus.json` has the recognised SHA-256 (`3ecc7061…`).
+    * The recognition names commit `36cc71b` and release `1.0.0` (`af15309`), which changes only the README. The pinned commit, `aec81d6`, comes after both and carries the same scripts: its `plutus.json` has the recognised SHA-256 (`3ecc7061…`).
   * [`CMTAT-Cardano`](https://github.com/CMTA/CMTAT-Cardano/tree/ab8d303d98509ca5dd1a014c8ddec68a3de2562b/) — CMTA's equivalency assessments of the Cardano codebases built on CIP-113, this one included.
 * **Bridge-agnostic cross-chain entry points** — ERC-7802 standardises the *token* side of cross-chain mint and burn, so connecting a bridge that supports it is a role grant (`CROSS_CHAIN_ROLE`) rather than a change to the token, and several bridges can hold that role at once. The reviewed stablecoins that bridge at all are each tied to one specific bridge in their code (CCTP for Circle, LayerZero for Wyoming as pinned); CoinVertible issues separately on each chain instead.
   * **Not every bridge speaks ERC-7802**, so the interface alone does not make a token portable. A bridge with its own protocol needs an adapter in between, which is what `CMTAT-LayerZero` ships: `LayerZeroAdapterERC7802` presents LayerZero's OFT to an ERC-7802 token, and `LayerZeroAdapter` does the same for the ERC-3643 mint/burn interface that *every* CMTAT version implements ([`CMTAT-LayerZero/README.md` §Adapter Selection](https://github.com/CMTA/CMTAT-LayerZero/tree/e57ca4f076e44ed5a08fdfce9379e2a82925d7cf/)). CMTAT has working tooling for both LayerZero and CCIP, built and tested against earlier CMTAT releases: v3.0.0 (+39 commits) for CMTAT-CCIP and v3.2.0-rc2 for CMTAT-LayerZero, not the v3.3.0 compared here.
