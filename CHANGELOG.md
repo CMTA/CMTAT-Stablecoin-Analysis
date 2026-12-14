@@ -105,6 +105,7 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 ### Changed
 
 - `README.md` §1.1: each project in the version table links to its GitHub repository.
+- `README.md` §4: every standard in the first column of the token-standards table links to its specification (ERC-1404 to its GitHub issue, ERC-7551 to its Ethereum Magicians discussion, as CMTAT's documentation does).
 
 - `README.md` §10.2 and §10.4: per-minter rate limiting is described as a quota that refills over time, the only part missing from `RuleMintAllowance`, which already bounds each minter as USDC's `minterAllowance` does.
 
