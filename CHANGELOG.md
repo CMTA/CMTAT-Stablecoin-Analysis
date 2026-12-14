@@ -29,6 +29,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Fixed
 
+- `README.md` §3 and §9: since CMTAT v3.3.0 only the Snapshot, Debt and DebtEngine deployment versions can attach a SnapshotEngine (`SnapshotEngineModule` moved from `0_CMTATBaseCommon` to `0_CMTATBaseSnapshot`); in v3.0.0 every deployment version except Light could.
+
 - `README.md` corrections from a full read.
   - §1.1 no longer calls CMTAT-Confidential a non-Solidity implementation (it is Solidity with Zama FHE), and lists Canton and Cardano with the non-EVM work instead of saying they are not used.
   - §6 no longer calls Light's baseline features "found in all stablecoins": Monerium has no pause.
