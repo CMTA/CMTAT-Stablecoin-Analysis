@@ -152,7 +152,7 @@ Notable design points: a transfer to a registered *redemption address* is silent
 **EURR**, the euro stablecoin Revolut distributes in the EEA, issued by **Bridge Building, a Stripe company**. Solidity ^0.8.24, OpenZeppelin 5.3.0, UUPS.
 
 * Product announcement: <https://www.revolut.com/en-SE/blog/post/revolut-stablecoins-eurr-eea/>
-* Proxy (the token users hold): <https://etherscan.io/token/0x8e9c32A536Ab623a2e0e9961BcE6F5fe7504e084>, symbol `EURR`, name "Revolut Euro". The ticker EURR is also used by StablR's euro stablecoin, <https://etherscan.io/token/0x50753cfaf86c094925bf976f218d043f8791e408>: identify Revolut's token by this proxy address.
+* Proxy (the token users hold): <https://etherscan.io/token/0x8e9c32A536Ab623a2e0e9961BcE6F5fe7504e084>, symbol `EURR`, name "Revolut Euro", as listed by its issuer Bridge Building S.A. on <https://reserves.bridge.xyz/eurr> (with Polygon, Solana and Tempo deployments not analysed here). The ticker EURR is also used by StablR's euro stablecoin, <https://etherscan.io/token/0x50753cfaf86c094925bf976f218d043f8791e408>: identify Revolut's token by this proxy address.
 * Implementation: <https://etherscan.io/address/0xb6de5eabb9ffaf853235a6b96886fb87f73400a8>
 * Token address taken from [CoinGecko](https://www.coingecko.com/en/coins/revolut-euro)
 
