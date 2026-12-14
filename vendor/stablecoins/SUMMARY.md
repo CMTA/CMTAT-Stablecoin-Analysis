@@ -12,7 +12,7 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 
 | | **CMTAT** | **Circle** USDC/EURC | **Paxos** USDP/USDG/PYUSD/PAXG | **Monerium** EURe/GBPe/USDe/ISKe | **Wyoming** FRNT/wFRNT | **CoinVertible** EURCV/USDCV | **Tether** USDT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Directory | `../../cmtat/EVM/CMTAT` | `stablecoin-evm` | `paxos-token-contracts` | `monerium-smart-contracts` | `frontier-stable-token` | `cv_eth_0xf4ccc80c…` | `usdt_eth_0xdac17f95…` |
+| Directory | `../../cmtat/EVM/CMTAT` | `stablecoin-evm` | `paxos-token-contracts` | `monerium-smart-contracts` | `frontier-stable-token` | Etherscan [`0xF4ccC80C…`](https://etherscan.io/address/0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b#code) | Etherscan [`0xdac17f95…`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) |
 | Solidity | 0.8.x | **0.6.12** | 0.8.28 | 0.8.x | 0.8.22 | 0.8.22 | **0.4.17** |
 | Base library | OpenZeppelin 5.x | bespoke | OZ 5.x (upgradeable) | OZ 5.0.0 (upgradeable) | OZ upgradeable + Fireblocks ERC-20F | OZ 4.x (upgradeable) | none (inlined) |
 | Upgrade pattern | proxy-agnostic (UUPS via factory) | transparent admin proxy | UUPS + legacy admin proxy | UUPS (ERC-1967) | UUPS | UUPS, 2-step authorization | ❌ — `deprecate()` call forwarding |

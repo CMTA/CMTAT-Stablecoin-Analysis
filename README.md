@@ -84,7 +84,7 @@ Every ACE policy named in this document (`VolumeRatePolicy`, `SecureMintPolicy`,
 
 ### 1.3 Reviewed stablecoins
 
-The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstream repositories pinned as submodules and three verified-source dumps taken from Etherscan. The EURR dump captures two contracts: the token and the `AuthRegistry` to which it delegates compliance.
+The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstream repositories pinned as submodules. CoinVertible, EURR and USDT publish no repository: their verified source was read on Etherscan, at the implementation addresses in the table below, and is not stored in this repository. For EURR it covers two contracts: the token and the `AuthRegistry` to which it delegates compliance.
 
 | Issuer | Token(s) | Kind | Tag | Commit / address | Date | Solidity |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -92,17 +92,17 @@ The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstr
 | [Paxos](https://www.paxos.com/) | [USDP](https://www.paxos.com/usdp), [USDG](https://globaldollar.com/about-usdg), [PYUSD](https://www.paxos.com/pyusd), [PAXG](https://www.paxos.com/pax-gold) | submodule | `v2.1.0`+3 | `674ac10` | 2026-07-29 | 0.8.28 |
 | [Monerium](https://monerium.com/) | EURe, GBPe, USDe, ISKe | submodule | `v2.0.0`+24 | `514bee7` | 2025-08-21 | 0.8.x |
 | [Wyoming](https://stabletoken.wyo.gov/) | FRNT, wFRNT | submodule | *(untagged)* | `f8aa140` | 2026-04-30 | 0.8.22 |
-| [SG-FORGE](https://www.sgforge.com/product/coinvertible/) | CoinVertible EURCV, USDCV | Etherscan dump | N.A. | impl. `0xF4ccC80C…` | dumped 2026-08-26 | 0.8.22 |
-| [Bridge](https://www.bridge.xyz/) (Stripe) | EURR — [Revolut Euro](https://www.revolut.com/en-SE/blog/post/revolut-stablecoins-eurr-eea/) | Etherscan dump | N.A. | token impl. `0xb6De5eAb…` + registry `0x73531fc8…` | dumped 2026-08-26 | ^0.8.24 |
-| [Tether](https://tether.to/en/) | USDT | Etherscan dump | N.A. | `0xdac17f95…` | dumped 2026-08-26 | 0.4.17 |
+| [SG-FORGE](https://www.sgforge.com/product/coinvertible/) | CoinVertible EURCV, USDCV | Etherscan verified source | N.A. | impl. [`0xF4ccC80C…`](https://etherscan.io/address/0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b#code) | read 2026-08-26 | 0.8.22 |
+| [Bridge](https://www.bridge.xyz/) (Stripe) | EURR — [Revolut Euro](https://www.revolut.com/en-SE/blog/post/revolut-stablecoins-eurr-eea/) | Etherscan verified source | N.A. | token impl. [`0xb6De5eAb…`](https://etherscan.io/address/0xb6de5eabb9ffaf853235a6b96886fb87f73400a8#code) + registry [`0x73531fc8…`](https://etherscan.io/address/0x73531fc88a2a537c668f17cd1b1117c45c15185d#code) | read 2026-08-26 | ^0.8.24 |
+| [Tether](https://tether.to/en/) | USDT | Etherscan verified source | N.A. | [`0xdac17f95…`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) | read 2026-08-26 | 0.4.17 |
 
-Each Etherscan dump captures **implementation** contracts only (one, or two for EURR), not a full repository: there are no tests, scripts or history. See [`vendor/stablecoins/README.md`](./vendor/stablecoins/README.md).
+Etherscan's verified source covers **implementation** contracts only (one, or two for EURR), not a full repository: there are no tests, scripts or history. See [`vendor/stablecoins/README.md`](./vendor/stablecoins/README.md).
 
 > **This is a snapshot, not the live on-chain state.** Every statement below about a stablecoin describes the source pinned in the table above as at the date shown; the deployed contracts may since have changed.
 >
 > * **Six of the seven stablecoin contracts are behind upgradeable proxies:** transparent for USDC, UUPS for Monerium, Wyoming, CoinVertible and EURR, and both across the Paxos tokens. The implementation served at a given address can be replaced without any change to the repository analysed here.
 > * **USDT is not upgradeable**, but `deprecate()` can redirect every entry point to a successor contract, which is a more far-reaching change than an implementation swap.
-> * **The upstream repositories continue to evolve**, and each Etherscan dump was taken on a single day, from the implementation the proxy pointed to at that time.
+> * **The upstream repositories continue to evolve**, and each Etherscan source was read on a single day, from the implementation the proxy pointed to at that time.
 >
 > The deployed bytecode should be re-verified before any operational reliance is placed on this analysis.
 
@@ -302,7 +302,7 @@ Additional compliance features are found in `Rules`: shared blacklists, sanction
 * The registry is addressed by **policy id**, and both ids are settable by the token admin, so one registry serves many policies and the token chooses which governs transfers and which governs minting. This is closer to CMTAT-ACE's per-selector model than to Monerium's single validator.
 * Its storage still carries `__DEPRECATED_blockedList` and `__DEPRECATED_mintRecipientList`, indicating that V3 moved these lists out of the token.
 
-The [`AuthRegistry`](./vendor/stablecoins/eurr/) code itself determines what the policies mean:
+The [`AuthRegistry`](https://etherscan.io/address/0x73531fc88a2a537c668f17cd1b1117c45c15185d#code) code itself determines what the policies mean:
 
 * A policy is typed `WHITELIST` or `BLACKLIST`, so EURR operates as whichever type its configured policy specifies. `isAuthorized` returns `policyType == WHITELIST` for a listed account and `policyType == BLACKLIST` for an unlisted one: allow-by-default under a blacklist, deny-by-default under a whitelist. The same token code is an allowlist or a blocklist depending on a policy id its admin can change.
 * **Policies chain:** A policy may name a `parentPolicyId` of the same type; an account not found in the child is looked up in the parent, recursively. That composes hierarchies (a base list plus per-product overrides), which none of the other externalised designs here can express.
@@ -315,7 +315,7 @@ Chaining has a cost: `_validateParentPolicy` stops a policy naming itself as its
 
 The reviewed stablecoin equivalents also destroy a balance, but none of them does so by transferring to the zero address, and none is a general-purpose seizure tool:
 
-* **They take no destination:** [`wipeFrozenAddress(address)`](https://github.com/paxosglobal/paxos-token-contracts/blob/674ac1046a0a40bfd2b6b892192998af9ac3b171/contracts/PaxosTokenV2.sol#L289) and [`destroyBlackFunds(address)`](./vendor/stablecoins/usdt_eth_0xdac17f958d2ee523a2206206994597c13d831ec7_code/TetherToken.sol#L287) zero the balance and decrement total supply directly; CoinVertible's [`wipeFrozenAddress`](./vendor/stablecoins/cv_eth_0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b_code/contracts/smartCoin/SmartCoin.sol#L90) calls `_burn`. Paxos and CoinVertible emit `Transfer(addr, address(0), balance)` as the conventional burn event; USDT emits only `DestroyedBlackFunds`, so its burns are invisible to an indexer watching `Transfer`.
+* **They take no destination:** [`wipeFrozenAddress(address)`](https://github.com/paxosglobal/paxos-token-contracts/blob/674ac1046a0a40bfd2b6b892192998af9ac3b171/contracts/PaxosTokenV2.sol#L289) and [`destroyBlackFunds(address)`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) zero the balance and decrement total supply directly; CoinVertible's [`wipeFrozenAddress`](https://etherscan.io/address/0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b#code) calls `_burn`. Paxos and CoinVertible emit `Transfer(addr, address(0), balance)` as the conventional burn event; USDT emits only `DestroyedBlackFunds`, so its burns are invisible to an indexer watching `Transfer`.
 * **They take no amount:** All three wipe the holder's entire balance. `forcedTransfer` takes a `value`, so a CMTAT enforcer can destroy part of a position.
 * **All three require the account to be frozen or blacklisted first**, which `forcedTransfer` does not; on that precondition, Light's `forcedBurn` is closer to the models in the reviewed stablecoins than the deployment versions that replace it.
 

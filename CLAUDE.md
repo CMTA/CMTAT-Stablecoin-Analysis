@@ -22,18 +22,18 @@
 
 A **documentation and analysis** repository, not a software project: it compares the [CMTAT](https://github.com/CMTA/CMTAT) token standard against six production stablecoins (Circle USDC/EURC, Paxos USDP/USDG/PYUSD/PAXG, Monerium EURe/GBPe/USDe/ISKe, Wyoming FRNT/wFRNT, SG-FORGE CoinVertible, Tether USDT).
 
-Nothing here is compiled, deployed or tested — the deliverables are Markdown documents, and all Solidity in the tree is upstream reference code pinned as git submodules or captured from Etherscan.
+Nothing here is compiled, deployed or tested — the deliverables are Markdown documents, and all Solidity in the tree is upstream reference code pinned as git submodules; CoinVertible, EURR and USDT are read from their verified source on Etherscan.
 
 ## Key concepts
 
 - **The deliverables are the four Markdown files.** Everything under `cmtat/` and `vendor/` is read-only evidence.
-- **Never edit anything inside `cmtat/` or `vendor/`** (except `vendor/stablecoins/README.md` and `vendor/stablecoins/SUMMARY.md`, which are ours). Those trees are submodules and upstream source dumps; a change there is either lost on the next `submodule update` or silently misrepresents the evidence.
+- **Never edit anything inside `cmtat/` or `vendor/`** (except `vendor/stablecoins/README.md` and `vendor/stablecoins/SUMMARY.md`, which are ours). Those trees are submodules; a change there is either lost on the next `submodule update` or silently misrepresents the evidence.
 - **Every claim must be traced to the pinned source.** Upstream documentation is *not* an acceptable source — CMTAT's own `doc/technical/stablecoin.md` contains 14 verified errors, catalogued in `stablecoin-doc-issue.md`. When a document and the code disagree, the code wins and the discrepancy gets recorded.
 - **State non-verification explicitly.** Claims that could not be checked against the tree (contract sizes, tokens not vendored here such as Benji and BUIDL) belong in a "Not verified" section, never asserted inline.
 - **The three CMTAT columns.** Comparison tables split CMTAT into `Light` / `CMTAT` / `Companion` because the features are not co-located: `Light` is the stablecoin-oriented variant (`0_CMTATBaseCore`, 11.3 KiB); `CMTAT` is any heavier variant; `Companion` is a separate CMTA project extending the token (RuleEngine, Rules, SnapshotEngine, CMTAT-Factory, CMTAT-LayerZero, CMTAT-ACE, CMTAT-CCIP).
 - **Light cannot reach most companions.** `ValidationModuleRuleEngine` enters the inheritance chain at `3_CMTATBaseRuleEngine`; Light stops at level 0, so it has no `setRuleEngine` and therefore no access to RuleEngine, any of the 17 rule contracts, or SnapshotEngine. CMTAT-Factory is the only companion Light can definitely use.
 - **`forcedBurn` and `forcedTransfer` never coexist.** `forcedBurn` is defined in `0_CMTATBaseCore` (Light only); `forcedTransfer` and `freezePartialTokens` come from `ERC20EnforcementModule` in `0_CMTATBaseCommon` (every variant *except* Light).
-- **Etherscan dumps are named `<token>_eth_<address>_code`,** except `eurr/`, which groups two such directories (the token and its `AuthRegistry`) under one folder — where the address is the *implementation* contract the source came from, not the proxy users interact with — `cv_eth_0xf4ccc80c…` is CoinVertible's implementation, whose proxy is `0x5422374B…`. The download tool named both directories after the wrong token and they were renamed by hand, so confirm content when re-downloading rather than trusting the generated name.
+- **CoinVertible, EURR and USDT are read on Etherscan, not stored here.** Their verified source is cited by implementation address (`etherscan.io/address/<impl>#code`), never by a local path: the address is the *implementation* contract, not the proxy users interact with (CoinVertible's implementation is `0xF4ccC80C…`, its proxy `0x5422374B…`). A local copy taken on 2026-08-26 sits in the git-ignored `draft/etherscan-dumps/` for working use only; per the `draft/` rule, no committed file may cite it.
 
 ## Repository layout
 
@@ -44,7 +44,7 @@ CHANGELOG.md                  release history of the analysis (SemVer applies to
 doc/
 ├── script/convert_links_for_pdf.sh   rewrites relative links to pinned GitHub links before PDF export
 └── specification/            cover page (.odg/.pdf) and archived PDF releases
-draft/                        local, git-ignored working notes (see below)
+draft/                        local, git-ignored working notes (see below); draft/etherscan-dumps/ holds a local copy of the Etherscan sources
 vendor/                       third-party sources, read-only evidence
 ├── stablecoins/
 │   ├── README.md             per-directory guide to each vendored stablecoin and its main files
@@ -52,10 +52,7 @@ vendor/                       third-party sources, read-only evidence
 │   ├── stablecoin-evm/           [submodule] Circle — USDC, EURC (Solidity 0.6.12, transparent proxy)
 │   ├── paxos-token-contracts/    [submodule] Paxos — USDP, USDG, PYUSD, PAXG (facets, SupplyControl, rate limits)
 │   ├── monerium-smart-contracts/ [submodule] Monerium — EURe/GBPe/USDe/ISKe (UUPS, IValidator hook, no pause)
-│   ├── frontier-stable-token/    [submodule] Wyoming — FRNT/wFRNT (Fireblocks ERC-20F, LayerZero OFT, Solana)
-│   ├── cv_eth_0xf4ccc80c…_code/  [Etherscan dump] SG-FORGE CoinVertible — EURCV, USDCV (SmartCoin.sol)
-│   ├── eurr/                     [Etherscan dumps] Bridge/Stripe EURR — the token AND its AuthRegistry
-│   └── usdt_eth_0xdac17f95…_code/ [Etherscan dump] Tether USDT (TetherToken.sol, Solidity 0.4.17)
+│   └── frontier-stable-token/    [submodule] Wyoming — FRNT/wFRNT (Fireblocks ERC-20F, LayerZero OFT, Solana)
 └── chainlink/
     └── chainlink-ace/            [submodule] Chainlink ACE PolicyEngine + policy library (v1.2.0+1) — the policies CMTAT-ACE attaches
 cmtat/                        [submodule] CMTA/cmtat-analysis v0.1.0 — CMTA's workspace, every CMTA repository as a nested submodule

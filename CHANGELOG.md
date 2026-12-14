@@ -91,6 +91,12 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 - Em dashes used as parentheticals inside a sentence are replaced by colons, commas, semicolons or brackets; the dash remains only between a label and its description.
 - "Out-of-band" is replaced by an explicit statement that the cross-chain stablecoins obtain deterministic addresses, if at all, through off-chain deployment processes.
 
+### Removed
+
+- **Breaking (paths):** the Etherscan copies of CoinVertible, EURR (token and `AuthRegistry`) and USDT are no longer stored in the repository: `vendor/stablecoins/cv_eth_…`, `eurr/` and `usdt_eth_…` are gone.
+  - `README.md`, `vendor/stablecoins/README.md` and `SUMMARY.md` now cite each contract's verified source on Etherscan by implementation address, which any reader can open.
+  - The file guides in `vendor/stablecoins/README.md` remain; their paths are those of Etherscan's verified-source tab.
+
 ## [0.1.0] - 2026-08-27
 
 First release.

@@ -2,10 +2,10 @@
 
 This directory collects the source of several production stablecoins, used as reference points for the comparison with [CMTAT](https://github.com/CMTA/CMTAT) (see [`SUMMARY.md`](./SUMMARY.md) for the feature-by-feature comparison).
 
-Two kinds of directories live here:
+Two kinds of source are described here:
 
 * **Git submodules** — upstream repositories, pinned to a commit (see `../../.gitmodules`).
-* **Etherscan dumps** — verified source of a deployed implementation, downloaded through Etherscan with the [MetaSuites](https://chromewebstore.google.com/detail/metasuites-builders-swiss/) extension (BlockSec). These are snapshots of a *single* implementation contract, not full repos.
+* **Etherscan verified source** — the verified source of a deployed implementation, read on Etherscan for the three issuers that publish no repository (CoinVertible, EURR, USDT). It is **not stored in this repository**: open it from the implementation address. These are snapshots of implementation contracts, not full repos.
 
 | Directory | Issuer / token(s) | Kind | Pinned at |
 | --- | --- | --- | --- |
@@ -13,11 +13,11 @@ Two kinds of directories live here:
 | [`paxos-token-contracts`](#paxos--paxos-token-contracts) | Paxos — USDP, USDG, PYUSD, PAXG | submodule | `674ac10` (v2.1.0+3, 2026-07-29) |
 | [`monerium-smart-contracts`](#monerium--monerium-smart-contracts) | Monerium — EURe, GBPe, USDe, ISKe | submodule | `514bee7` (v2.0.0+24, 2025-08-21) |
 | [`frontier-stable-token`](#wyoming--frontier-stable-token) | Wyoming Stable Token Commission — FRNT, wFRNT | submodule | `f8aa140` (untagged, 2026-04-30) |
-| [`cv_eth_0xf4ccc80c…`](#coinvertible--cv_eth_0xf4ccc80c) | Société Générale FORGE — CoinVertible (EURCV, USDCV) | Etherscan dump | impl. `0xF4ccC80C…` |
-| [`eurr/`](#bridge--eurr) | Bridge Building (Stripe) — EURR, the Revolut Euro | Etherscan dump | token `0xb6De5eAb…`, registry `0x73531fc8…` |
-| [`usdt_eth_0xdac17f95…`](#tether--usdt_eth_0xdac17f95) | Tether — USDT | Etherscan dump | `0xdac17f95…` |
+| [CoinVertible](#coinvertible--etherscan-source) | Société Générale FORGE — CoinVertible (EURCV, USDCV) | Etherscan verified source | impl. [`0xF4ccC80C…`](https://etherscan.io/address/0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b#code) |
+| [EURR](#bridge--eurr-etherscan-source) | Bridge Building (Stripe) — EURR, the Revolut Euro | Etherscan verified source | token [`0xb6De5eAb…`](https://etherscan.io/address/0xb6de5eabb9ffaf853235a6b96886fb87f73400a8#code), registry [`0x73531fc8…`](https://etherscan.io/address/0x73531fc88a2a537c668f17cd1b1117c45c15185d#code) |
+| [USDT](#tether--etherscan-source) | Tether — USDT | Etherscan verified source | [`0xdac17f95…`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) |
 
-Etherscan-dump directories are named `<token>_eth_<address>_code`, where the address is the **implementation** contract the verified source was downloaded from — not necessarily the address users interact with. Both were downloaded on 2026-08-26 through Etherscan with the [MetaSuites](https://chromewebstore.google.com/detail/metasuites-builders-swiss/) extension (BlockSec), which named them after the wrong token; they were renamed to match their contents.
+For each Etherscan source the address is the **implementation** contract whose verified source was read on 2026-08-26 — not necessarily the address users interact with. The file paths in the sections below are those of the verified-source tab on Etherscan.
 
 ---
 
@@ -125,7 +125,7 @@ Main files:
 | `layerzero-mainnet.config.ts`, `layerzero-testnet.config.ts`, `consts/` | DVN / enforced-options / multisig wiring |
 | `tasks/` | Hardhat tasks driven through Fireblocks custody |
 
-## CoinVertible — `cv_eth_0xf4ccc80c…`
+## CoinVertible — Etherscan source
 
 **CoinVertible** (EURCV / USDCV), issued by Société Générale FORGE.
 
@@ -147,7 +147,7 @@ Solidity 0.8.22, UUPS upgradeable, OpenZeppelin 4.x upgradeable vendored alongsi
 
 Notable design points: a transfer to a registered *redemption address* is silently rerouted to the `registrar` and emits `RedemptionStarted`; upgrades are two-step (`authorizeImplementation` by the registrar/operations, then `upgradeTo` by the `technical` operator); `pause` stops everything except registrar `mint`/`burn`.
 
-## Bridge — `eurr/`
+## Bridge — EURR, Etherscan source
 
 **EURR**, the euro stablecoin Revolut distributes in the EEA, issued by **Bridge Building, a Stripe company**. Solidity ^0.8.24, OpenZeppelin 5.3.0, UUPS.
 
@@ -157,14 +157,14 @@ Notable design points: a transfer to a registered *redemption address* is silent
 
 | Path | Role |
 | --- | --- |
-| `eurr_eth_0xb6de5eab…_code/` | The token; paths below are relative to it |
+| Token `0xb6De5eAb…` | The token implementation; the paths below are those of its verified source |
 | `src/v3/StablecoinTemplateV3.sol` | The token: `wrap` / `unwrap` over a reserve-ledger ERC-20, legacy `mint` / `burn`, `burnFromBlockedAddress`, `completeMigrationToWrapped` |
 | `src/v3/StablecoinTemplateV3Base.sol` | Roles, pause, the `IAuthRegistry` lookups (`isBlocked`, `isMintRecipient`), `maxSupply`, policy-id setters, `_update` guard, `_authorizeUpgrade` |
 | `src/v3/StablecoinTemplateV3Storage.sol` | EIP-7201 namespaced storage plus a transient-storage slot for the temporary-unblock flag |
 | `src/v3/StablecoinTemplateV3ErrorsAndEvents.sol` | Custom errors and events |
 | `src/utils/IERC20Mintable.sol` | Interface of the reserve-ledger token the wrapper holds |
 | `dependencies/auth-registry-1/src/IAuthRegistry.sol` | `isAuthorized(policyId, user)` — the whole external compliance surface |
-| `AuthRegistry_eth_0x73531fc8…_code/…/AuthRegistry.sol` | The registry implementation: typed policies, policy chaining, per-policy admins |
+| `AuthRegistry.sol` in the source of registry `0x73531fc8…` | The registry implementation: typed policies, policy chaining, per-policy admins |
 | `dependencies/@openzeppelin-*-5.3.0/**` | Vendored OZ dependencies as flattened by Etherscan |
 | `abi.json` | ABI of the implementation |
 
@@ -172,7 +172,7 @@ Notable design points. The contract is named a **template**, and behaves as one:
 
 The registry is captured alongside the token, so the policies are readable rather than inferred. Each policy carries a `PolicyType` of `WHITELIST` or `BLACKLIST`, and `isAuthorized` returns `policyType == WHITELIST` for a listed account and `policyType == BLACKLIST` for an unlisted one — so the same token code screens as an allowlist or a blocklist purely according to the policy id its admin points at. Policies may name a same-typed `parentPolicyId`, and a miss in the child falls through to the parent recursively, which allows hierarchies of lists. Ids `0` and `1` are reserved as always-reject and always-allow. The registry itself has no owner or roles: `createPolicy` is open to anyone, and each policy is administered by the address named at creation.
 
-## Tether — `usdt_eth_0xdac17f95…`
+## Tether — Etherscan source
 
 **USDT**, issued by Tether. Single-file, non-upgradeable, Solidity 0.4.17.
 
