@@ -66,7 +66,7 @@ The RuleEngine pin is a **release candidate**: its `version()` string reports `3
 > **Audit status of the pinned versions.** Only CMTAT **v3.0.0** has had a formal external audit (Halborn). CMTAT's README states that v3.1.0, v3.2.0 and **v3.3.0, the version compared here, have not**, and that anyone deploying them in production must carry out their own security assessment and audit.
 >
 > * RuleEngine's 3.0.0 line has not been audited; ABDK audited v1.0.2 in 2022.
-> * **Planned:** CMTA states that Halborn is auditing the latest RuleEngine and Rules releases in December 2026, with the resulting fixes planned for release in January 2027. Until those releases ship, the pinned RuleEngine v3.0.0-rc7 and Rules v0.7.0 remain unaudited.
+> * **Planned:** Halborn is auditing the latest RuleEngine and Rules releases in December 2026, and the resulting fixes are planned for release in January 2027. Until those releases ship, the pinned RuleEngine v3.0.0-rc7 and Rules v0.7.0 remain unaudited.
 > * Rules, SnapshotEngine, CMTAT-Factory, CMTAT-LayerZero and private-CMTAT-aztec state that they have not undergone an audit.
 > * `CMTAT-ACE` states that it has had **no formal audit**, only static analysis and AI review; `CMTAT-CCIP` is unaudited testnet tooling derived from Chainlink's examples repository.
 > * CMTAT-Confidential was audited by OpenZeppelin, but that audit did not cover the underlying CMTAT library.
