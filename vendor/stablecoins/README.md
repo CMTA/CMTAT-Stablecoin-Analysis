@@ -164,7 +164,7 @@ Notable design points: a transfer to a registered *redemption address* is silent
 | `src/v3/StablecoinTemplateV3ErrorsAndEvents.sol` | Custom errors and events |
 | `src/utils/IERC20Mintable.sol` | Interface of the reserve-ledger token the wrapper holds |
 | `dependencies/auth-registry-1/src/IAuthRegistry.sol` | `isAuthorized(policyId, user)` — the whole external compliance surface |
-| `AutRegistry_eth_0x73531fc8…_code/…/AuthRegistry.sol` | The registry implementation: typed policies, policy chaining, per-policy admins |
+| `AuthRegistry_eth_0x73531fc8…_code/…/AuthRegistry.sol` | The registry implementation: typed policies, policy chaining, per-policy admins |
 | `dependencies/@openzeppelin-*-5.3.0/**` | Vendored OZ dependencies as flattened by Etherscan |
 | `abi.json` | ABI of the implementation |
 

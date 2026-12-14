@@ -121,7 +121,7 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 | Native yield to holders | ❌ (see `DebtModule` for coupons) | ❌ | ✅ **USDG**: auto-compounding multipliers + payout groups | ❌ | ✅ **wFRNT**: ERC-4626 vault | ❌ | ❌ |
 | Rebasing / non-1:1 balances | ❌ | ❌ | ✅ (shares × multiplier) | ❌ | ⚠️ wrapper token, not rebasing | ❌ | ❌ |
 | Cross-chain in-repo | ✅ ERC-7802 + CCIP module | ❌ (bridged-USDC *standard* doc only) | ⚠️ ToB cross-chain audit, no adapter here | ❌ | ✅ **LayerZero OFT** (EVM + Solana) | ❌ | ❌ |
-| Non-EVM target | ❌ | ❌ | ❌ | ❌ | ✅ Solana (Anchor program) | ❌ | ⚠️ other chains, other codebases |
+| Non-EVM target in the vendored code | ❌ | ❌ | ❌ | ❌ | ✅ Solana (Anchor program) | ❌ | ❌ |
 | Transfer fee | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ `basisPointsRate` / `maximumFee` (set to 0) |
 | Snapshots / balance history | ✅ `SnapshotEngine` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Holder registry on-chain | ✅ `HolderListModule` | ❌ | ⚠️ payout-group registration | ❌ | ❌ | ❌ | ❌ |
