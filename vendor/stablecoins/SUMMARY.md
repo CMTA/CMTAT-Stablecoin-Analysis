@@ -12,10 +12,10 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 
 | | **CMTAT** | **Circle** USDC/EURC | **Paxos** USDP/USDG/PYUSD/PAXG | **Monerium** EURe/GBPe/USDe/ISKe | **Wyoming** FRNT/wFRNT | **CoinVertible** EURCV/USDCV | **Tether** USDT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Directory | `../../cmtat/EVM/CMTAT` | `stablecoin-evm` | `paxos-token-contracts` | `monerium-smart-contracts` | `frontier-stable-token` | Etherscan [`0xF4ccC80C…`](https://etherscan.io/address/0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b#code) | Etherscan [`0xdac17f95…`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) |
+| Directory | `../../cmtat/EVM/CMTAT` | `stablecoin-evm` | `paxos-token-contracts` | `monerium-smart-contracts` | `frontier-stable-token` | Etherscan [`0xdd97c532…`](https://etherscan.io/address/0xdd97c532fe49726111d0db1a34982128cd24a200#code) | Etherscan [`0xdac17f95…`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) |
 | Solidity | 0.8.x | **0.6.12** | 0.8.28 | 0.8.x | 0.8.22 | 0.8.22 | **0.4.17** |
 | Base library | OpenZeppelin 5.x | bespoke | OZ 5.x (upgradeable) | OZ 5.0.0 (upgradeable) | OZ upgradeable + Fireblocks ERC-20F | OZ 4.x (upgradeable) | none (inlined) |
-| Upgrade pattern | proxy-agnostic (UUPS via factory) | transparent admin proxy | UUPS + legacy admin proxy | UUPS (ERC-1967) | UUPS | UUPS, 2-step authorization | ❌ — `deprecate()` call forwarding |
+| Upgrade pattern | proxy-agnostic (UUPS via factory) | transparent admin proxy | UUPS + legacy admin proxy | UUPS (ERC-1967) | UUPS | UUPS, 2-step authorisation | ❌ — `deprecate()` call forwarding |
 | Access control | OZ `AccessControl` + roles | 5 bespoke singleton roles | OZ `AccessControlDefaultAdminRules` | `Ownable2Step` + admin/system tiers | OZ `AccessControl`, 8 roles | 3 bespoke operators, 2-step accept | single `owner` |
 | Decimals | configurable | 6 | 6 (18 for PAXG) | 18 | 6 | 18 | 6 |
 | Backing model | generic (any asset / security) | fiat reserve | fiat reserve / allocated gold | EMI e-money (MiCA) | state treasury reserve | fiat reserve | fiat reserve |
@@ -39,7 +39,7 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 **Notes**
 
 * USDT predates the finalised ERC-20 semantics: `transfer`/`approve` return nothing and carry an `onlyPayloadSize` guard against the short-address attack. Integrators must use a "safe transfer" wrapper.
-* Circle's EIP-712 domain separator is recomputed from the live `chainid()` since **V2.2**, which makes the permits fork-safe; earlier versions cached it at initialization.
+* Circle's EIP-712 domain separator is recomputed from the live `chainid()` since **V2.2**, which makes the permits fork-safe; earlier versions cached it at initialisation.
 * Paxos exposes the largest gasless surface: `permit` (typed **and** raw-bytes signature), `transferWithAuthorization`, `receiveWithAuthorization`, their batch variants, and a `cancelPermits(count)` nonce-bumping escape hatch.
 * CoinVertible has neither permit nor 3009 — every movement is an on-chain call from the holder.
 * `increaseAllowance` / `decreaseAllowance` are **not** an ERC-20 requirement and were dropped from OpenZeppelin in v5. CMTAT, Paxos and Monerium are all on OZ 5 and define no replacement, so they no longer expose them; Circle (bespoke), Wyoming (Fireblocks `ERC20F`) and CoinVertible (OZ 4) still do.
@@ -98,7 +98,7 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 | | CMTAT | Circle | Paxos | Monerium | Wyoming | CoinVertible | USDT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pattern | UUPS (via `CMTAT-Factory`) or immutable | transparent proxy | UUPS / admin proxy | UUPS | UUPS | UUPS | none |
-| Who may upgrade | `DEFAULT_ADMIN_ROLE` | proxy `admin` | `DEFAULT_ADMIN_ROLE` (+ timelock) | `owner` (2-step) | `UPGRADER_ROLE` | `technical`, after registrar/operations **authorization** | n/a |
+| Who may upgrade | `DEFAULT_ADMIN_ROLE` | proxy `admin` | `DEFAULT_ADMIN_ROLE` (+ timelock) | `owner` (2-step) | `UPGRADER_ROLE` | `technical`, after registrar/operations **authorisation** | n/a |
 | Two-step upgrade | ❌ | ❌ | ⚠️ via `TimelockController` | ❌ | ❌ | ✅ `authorizeImplementation` then `upgradeTo` | n/a |
 | Two-step role handover | ❌ OZ `AccessControl`, immediate | ❌ | ✅ `DefaultAdminRules` (delayed) | ✅ `Ownable2Step` | ⚠️ OZ | ✅ `accept*Role` per operator | ❌ |
 | Timelock in-repo | ❌ | ❌ | ✅ `timelock-controller/` | ❌ | ❌ | ❌ | ❌ |
@@ -108,7 +108,7 @@ Legend: ✅ present · ❌ absent · ⚠️ present but partial / indirect / non
 
 **Notes**
 
-* **CoinVertible has the strictest upgrade ceremony** of the set: the registrar (or operations) first calls `authorizeImplementation(addr)`, then and only then can the `technical` operator call `upgradeTo(addr)`, and the authorization is consumed. Its operator addresses are `immutable`, so rotating an operator means shipping a new implementation whose three operators have all accepted their roles — role changes and code changes are the same event.
+* **CoinVertible has the strictest upgrade ceremony** of the set: the registrar (or operations) first calls `authorizeImplementation(addr)`, then and only then can the `technical` operator call `upgradeTo(addr)`, and the authorisation is consumed. Its operator addresses are `immutable`, so rotating an operator means shipping a new implementation whose three operators have all accepted their roles — role changes and code changes are the same event.
 * **USDT cannot be upgraded.** `deprecate(newAddress)` flips a flag after which every ERC-20 entry point forwards to a successor contract implementing `*ByLegacy` functions. Storage stays behind in the old contract; the successor must read through it.
 * **Paxos** is alone in shipping a `TimelockController` next to the token and in documenting which roles can redirect funds (`Roles.sol` marks `PAYOUT_GROUP_ADMIN_ROLE` and `CLAIM_ADMIN_ROLE` as ⚠️ privileged, "cold wallet only").
 

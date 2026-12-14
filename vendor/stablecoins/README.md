@@ -13,7 +13,7 @@ Two kinds of source are described here:
 | [`paxos-token-contracts`](#paxos--paxos-token-contracts) | Paxos — USDP, USDG, PYUSD, PAXG | submodule | `674ac10` (v2.1.0+3, 2026-07-29) |
 | [`monerium-smart-contracts`](#monerium--monerium-smart-contracts) | Monerium — EURe, GBPe, USDe, ISKe | submodule | `514bee7` (v2.0.0+24, 2025-08-21) |
 | [`frontier-stable-token`](#wyoming--frontier-stable-token) | Wyoming Stable Token Commission — FRNT, wFRNT | submodule | `f8aa140` (untagged, 2026-04-30) |
-| [CoinVertible](#coinvertible--etherscan-source) | Société Générale FORGE — CoinVertible (EURCV, USDCV) | Etherscan verified source | impl. [`0xF4ccC80C…`](https://etherscan.io/address/0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b#code) |
+| [CoinVertible](#coinvertible--etherscan-source) | Société Générale FORGE — CoinVertible (EURCV, USDCV) | Etherscan verified source | impl. [`0xdd97c532…`](https://etherscan.io/address/0xdd97c532fe49726111d0db1a34982128cd24a200#code) |
 | [EURR](#bridge--eurr-etherscan-source) | Bridge Building (Stripe) — EURR, the Revolut Euro | Etherscan verified source | token [`0xb6De5eAb…`](https://etherscan.io/address/0xb6de5eabb9ffaf853235a6b96886fb87f73400a8#code), registry [`0x73531fc8…`](https://etherscan.io/address/0x73531fc88a2a537c668f17cd1b1117c45c15185d#code) |
 | [USDT](#tether--etherscan-source) | Tether — USDT | Etherscan verified source | [`0xdac17f95…`](https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code) |
 
@@ -130,8 +130,8 @@ Main files:
 **CoinVertible** (EURCV / USDCV), issued by Société Générale FORGE.
 
 * Product page: <https://www.sgforge.com/product/coinvertible/>
-* Implementation: <https://etherscan.io/address/0xF4ccC80C4b831A0d8d1414F2ACa82a3D760Ff05B>
-* Proxy (entrypoint / token): <https://etherscan.io/token/0x5422374B27757da72d5265cC745ea906E0446634>
+* Implementation: <https://etherscan.io/address/0xdd97c532fe49726111d0db1a34982128cd24a200> since the upgrade of 2026-11-18; its verified source is identical to the previous implementation, <https://etherscan.io/address/0xF4ccC80C4b831A0d8d1414F2ACa82a3D760Ff05B>, except for the three `immutable` operator addresses.
+* Proxies (entrypoints / tokens): EURCV <https://etherscan.io/token/0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2>, USDCV <https://etherscan.io/token/0x5422374B27757da72d5265cC745ea906E0446634>
 
 Solidity 0.8.22, UUPS upgradeable, OpenZeppelin 4.x upgradeable vendored alongside.
 
@@ -152,6 +152,7 @@ Notable design points: a transfer to a registered *redemption address* is silent
 **EURR**, the euro stablecoin Revolut distributes in the EEA, issued by **Bridge Building, a Stripe company**. Solidity ^0.8.24, OpenZeppelin 5.3.0, UUPS.
 
 * Product announcement: <https://www.revolut.com/en-SE/blog/post/revolut-stablecoins-eurr-eea/>
+* Proxy (the token users hold): <https://etherscan.io/token/0x8e9c32A536Ab623a2e0e9961BcE6F5fe7504e084>, symbol `EURR`, name "Revolut Euro", as listed by its issuer Bridge Building S.A. on <https://reserves.bridge.xyz/eurr> (with Polygon, Solana and Tempo deployments not analysed here). The ticker EURR is also used by StablR's euro stablecoin, <https://etherscan.io/token/0x50753cfaf86c094925bf976f218d043f8791e408>: identify Revolut's token by this proxy address.
 * Implementation: <https://etherscan.io/address/0xb6de5eabb9ffaf853235a6b96886fb87f73400a8>
 * Token address taken from [CoinGecko](https://www.coingecko.com/en/coins/revolut-euro)
 

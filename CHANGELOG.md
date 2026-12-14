@@ -23,11 +23,21 @@ See [https://semver.org](https://semver.org)
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-14
 
 Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0.
 
 ### Fixed
+
+- `README.md` corrections from a cell-by-cell check of every section against the pinned code.
+  - CMTAT: 28 modules, not 25; mint and burn are not blocked by pause (only by deactivation), so the "allowed while paused" cells are now ✔ for Light, CMTAT and USDT; ERC-1404 and ERC-7802 are absent from Debt as well as Allowlist, and ERC-2771 from Permit, Debt and DebtEngine; Allowlist cannot attach a RuleEngine.
+  - Light implements the token-side parts of ERC-3643, ERC-7943 and ERC-7551, not plain ERC-20 only.
+  - Upgradeability: CMTAT-Factory deploys proxies only; `PROXY_UPGRADE_ROLE` exists only in the UUPS deployment version, other proxies are upgraded by the proxy admin or beacon owner; deactivation can be reverted by a proxy upgrade and requires a pause first.
+  - Debt and DebtEngine store coupon terms but pay nothing; `RuleIdentityRegistry` screens CMTAT transfers through the RuleEngine; CMTAT-CCIP needs `CCIPModule` and mint/burn rights rather than ERC-7802; CMTAT-CCIP and CMTAT-LayerZero were built against earlier CMTAT releases.
+  - Stablecoins: Wyoming seizes with `recoverTokens` and has nine roles; Monerium's seizure is a holder-signed `burn` and its token has no `CONTRACT_ID`; EURR's `wrap` mints without a role or cap and its `UNWRAPPER_ROLE` is unused; Paxos mints only to whitelisted recipients and its cross-chain audit covers LayerZero, not CCIP; USDT's `issue` / `redeem` ignore pause and `deprecate()` forwards six functions; EURR's policy chaining is a union of lists, not overrides.
+  - Compiler versions, role counts, the §10 gap tables, a broken Aztec link and several symbols aligned with the code.
+
+- `README.md` §3 and §9: since CMTAT v3.3.0 only the Snapshot, Debt and DebtEngine deployment versions can attach a SnapshotEngine (`SnapshotEngineModule` moved from `0_CMTATBaseCommon` to `0_CMTATBaseSnapshot`); in v3.0.0 every deployment version except Light could.
 
 - `README.md` corrections from a full read.
   - §1.1 no longer calls CMTAT-Confidential a non-Solidity implementation (it is Solidity with Zama FHE), and lists Canton and Cardano with the non-EVM work instead of saying they are not used.
@@ -61,12 +71,28 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Added
 
+- `README.md` §1.1: the version table lists CMTAT-Canton (`v0.1.0`, experimental), CMTAT-Cardano (`v0.2.0`) and `cpt-rwa-ch-cmta-reference` (`aec81d6`), and §10.3 names the commit CMTA recognised (`36cc71b`, release `1.0.0`) next to the pinned one.
+
+- `README.md` §3 and §10.3: recomposing CMTAT is bounded by the 24 KiB contract-size limit; measured on the deployed bytecode of CMTAT's published v3.3.0 artifacts, Permit has 543 bytes to spare, UUPS 328, DebtEngine 75, ERC-1363 61 and HolderList 48, which is why a feature such as ERC-3009 needs its own deployment version.
+- `README.md` §1.3 and `vendor/stablecoins/README.md` identify EURR and CoinVertible by full proxy address: the Revolut Euro proxy `0x8e9c32A5…e084` is distinct from StablR's euro stablecoin, which uses the same ticker.
+
+- `README.md` §10.4 opens with a note that the proposed configurations are a starting point: they may change as CMTAT and the ecosystem evolve, depend on the use case and the jurisdiction, and are not legal or regulatory advice.
+
+- `README.md` gains five Mermaid diagrams.
+  - §3: how each companion project attaches to the token, and which ones Light can reach.
+  - §5: the mint call sequence on CMTAT v3.3.0 and v3.0.0, showing why `RuleMintAllowance` needs v3.3.
+  - §6: one transfer check in the five compliance designs compared, in two diagrams: the CMTA stack and the reviewed stablecoins.
+  - §10.4: which deployment version a stablecoin issuer's needs lead to.
+
+- `README.md` states how the seven stablecoins were chosen: production stablecoins on EVM chains whose contract source is public and whose issuer is regulated or a public body.
+- `README.md` gains a "Possible next steps" section: regulatory mapping, gas benchmarks, more stablecoins, and the follow-up of the Halborn audit of RuleEngine and Rules.
+
 - `README.md` lists the Canton and Cardano CMTAT work. The §9 non-EVM row no longer calls Canton external.
   - Canton: an experimental Daml reference implementation, `CMTAT-Canton` `v0.1.0`.
-  - Cardano: the Cardano Foundation's `cpt-rwa-ch-cmta-reference` Aiken contracts. On 6 October 2026 CMTA's Expert Committee recognised them as a Recognized Smart Contract for tokenized shares, usable in lieu of the CMTAT reference implementation. No Witness Labs audited them, with the CIP-113 base layer out of scope; the pinned commit carries the recognised scripts.
+  - Cardano: the Cardano Foundation's `cpt-rwa-ch-cmta-reference` Aiken contracts. On 6 October 2026 CMTA's Expert Committee recognised them as a Recognized Smart Contract for tokenised shares, usable in lieu of the CMTAT reference implementation. No Witness Labs audited them, with the CIP-113 base layer out of scope; the pinned commit carries the recognised scripts.
   - `CMTAT-Cardano`: CMTA's equivalency assessments of the Cardano codebases.
 
-- `README.md` §1.1 and §10.4 record CMTA's plan: Halborn audits the latest RuleEngine and Rules releases in December 2026, with fixes planned for January 2027; the pinned versions stay marked as unaudited.
+- `README.md` §1.1 and §10.4 record the planned audit: Halborn audits the latest RuleEngine and Rules releases in December 2026, with fixes planned for January 2027; the pinned versions stay marked as unaudited.
 
 - `README.md` §1.1 states the audit status of every pinned component: only CMTAT v3.0.0 has a formal audit, the recommended configuration (CMTAT v3.3.0, RuleEngine rc7, Rules v0.7.0) is unaudited, and CMTAT-Confidential's OpenZeppelin audit excluded the underlying CMTAT library. §10.4 repeats it.
 - `README.md` §8 says what survives `deactivateContract()`: forced transfer and Light's forced burn stay available, so an enforcer can still sweep a frozen position.
@@ -77,6 +103,17 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 - `README.md` §5 lists `RuleIssuanceCap`, new in Rules v0.7.0: a lifetime cap on cumulative issuance per token, which burns do not restore and which does not bound a single minter.
 
 ### Changed
+
+- `README.md` §1.1: each project in the version table links to its GitHub repository.
+- `README.md` §4: every standard in the first column of the token-standards table links to its specification (ERC-1404 to its GitHub issue, ERC-7551 to its Ethereum Magicians discussion, as CMTAT's documentation does).
+
+- `README.md` §10.2 and §10.4: per-minter rate limiting is described as a quota that refills over time, the only part missing from `RuleMintAllowance`, which already bounds each minter as USDC's `minterAllowance` does.
+
+- CoinVertible: EURCV and USDCV were upgraded on 2026-11-18 to implementation `0xdd97c532…`; its verified source is identical to the `0xF4ccC80C…` analysed except for the three `immutable` operator addresses. Links and pins now cite the new implementation, and the EURCV proxy (`0x5F7827FD…`) is listed next to USDCV's (`0x5422374B…`), which was previously labelled as CoinVertible's only proxy.
+
+- `README.md` §9: the non-EVM row reads N.A. in the Light, CMTAT and Companion columns, which describe the EVM Solidity deployment versions; a note points to §10.3 for CMTAT's implementations on other chains.
+
+- British spelling (`-ise`) throughout the deliverables; formal names such as Recognized Smart Contract and the CMTA Tokenized Shares certification mark keep theirs.
 
 - `README.md` §1.3 states why the Wyoming comparison keeps the LayerZero design after FRNT's move to Chainlink CCIP: it remains a worked example of a LayerZero integration, the bridge CMTAT-LayerZero targets.
 
