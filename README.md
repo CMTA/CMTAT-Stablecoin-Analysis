@@ -84,7 +84,7 @@ Every ACE policy named in this document (`VolumeRatePolicy`, `SecureMintPolicy`,
 
 ### 1.3 Reviewed stablecoins
 
-The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstream repositories pinned as submodules. CoinVertible, EURR and USDT publish no repository: their verified source was read on Etherscan, at the implementation addresses in the table below, and is not stored in this repository. For EURR it covers two contracts: the token and the `AuthRegistry` to which it delegates compliance.
+The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstream repositories pinned as submodules. CoinVertible, EURR and USDT publish no repository: their verified source was read on Etherscan, at the implementation addresses in the table below, and is not stored in this repository. For EURR it covers two contracts: the token and the `AuthRegistry` to which it delegates compliance. Tokens are identified by full address, since tickers collide: EURR here is the Revolut Euro proxy `0x8e9c32A536Ab623a2e0e9961BcE6F5fe7504e084`, not StablR's euro stablecoin of the same ticker (`0x50753cfaf86c094925bf976f218d043f8791e408`); CoinVertible's proxies are `0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2` (EURCV) and `0x5422374B27757da72d5265cC745ea906E0446634` (USDCV).
 
 | Issuer | Token(s) | Kind | Tag | Commit / address | Date | Solidity |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -150,6 +150,7 @@ CMTAT is deliberately structured along two axes, and the tables below follow tha
 * **Within the token** — 28 modules under `contracts/modules/wrapper/` (core, extensions, options, controllers, security), sitting behind a layered set of base contracts.
   * Each of CMTAT's 21 deployment versions is a thin assembly of those parts. For example, `CMTATStandardStandalone` is 65 lines: it inherits a base and a reentrancy guard, wraps the rule-engine callback in `nonReentrant`, and passes the forwarder address to the constructor.
   * An issuer whose requirements do not match a deployment version can compose its own from the same parts rather than forking the token; the same architecture allows an integrator to add features CMTAT does not provide.
+  * Recomposition is bounded by the 24 KiB (24,576-byte) limit on deployed bytecode. Measured on the deployed bytecode of the compiled v3.3.0 artifacts that CMTAT publishes, Permit has 543 bytes to spare, UUPS 328, DebtEngine 75, ERC-1363 61 and HolderList 48, so a new feature such as ERC-3009 needs a dedicated deployment version rather than a place in an existing one.
   * Two companion projects do exactly this: `SnapshotEngine`'s in-token contracts and every `CMTAT-ACE` build are assemblies of CMTAT base contracts built outside the CMTAT repository.
 * None of the seven reviewed stablecoins is factored in such a way. Each is a fixed inheritance chain and adding a feature requires editing the token.
 
@@ -556,7 +557,7 @@ The table below lists the features absent from every CMTAT deployment version **
   * EURR cannot add a *different kind* of check: `_validateParentPolicy` requires every link in a chain to share the parent's type, and `isAuthorized` only ever resolves address membership, so a volume cap or a trading-hours window cannot be added without modifying the token.
 
 * **Trading-hours windows** (`IntervalPolicy`) and **per-holder rolling volume caps** (`VolumeRatePolicy`) — neither has any counterpart among the reviewed stablecoins, and neither is in the token: both are available to a CMTAT deployment only through **CMTAT-ACE**, which is a separate token build on a heavier CMTAT base and needs Chainlink's `PolicyEngine` deployed alongside it. Not available to Light.
-* **CMTAT is a token that can be recomposed rather than forked.** CMTAT's 28 modules and layered base chain mean an issuer can assemble a deployment version that matches their requirements, and an integrator can add features CMTAT does not provide, as `SnapshotEngine` and `CMTAT-ACE` do. The stablecoins reviewed are fixed inheritance chains; Paxos's diamond facets are the most similar design, but they are Paxos's own facets, not a kit anyone else builds with.
+* **CMTAT is a token that can be recomposed rather than forked.** CMTAT's 28 modules and layered base chain mean an issuer can assemble a deployment version that matches their requirements, and an integrator can add features CMTAT does not provide, as `SnapshotEngine` and `CMTAT-ACE` do. Recomposition is bounded by the 24 KiB contract-size limit, which the heavier deployment versions nearly fill (§3). The stablecoins reviewed are fixed inheritance chains; Paxos's diamond facets are the most similar design, but they are Paxos's own facets, not a kit anyone else builds with.
 * **Mutable `name` / `symbol`** post-deployment.
 
 ### 10.4 Practical conclusion for a stablecoin issuer
