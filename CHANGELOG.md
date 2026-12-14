@@ -56,6 +56,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Added
 
+- `README.md` §1.1 and §10.4 record CMTA's plan: Halborn audits the latest RuleEngine and Rules releases in December 2026, with fixes planned for January 2027; the pinned versions stay marked as unaudited.
+
 - `README.md` §1.1 states the audit status of every pinned component: only CMTAT v3.0.0 has a formal audit, the recommended configuration (CMTAT v3.3.0, RuleEngine rc7, Rules v0.7.0) is unaudited, and CMTAT-Confidential's OpenZeppelin audit excluded the underlying CMTAT library. §10.4 repeats it.
 - `README.md` §8 says what survives `deactivateContract()`: forced transfer and Light's forced burn stay available, so an enforcer can still sweep a frozen position.
 - `README.md` §10.2 lists the two-step admin handover that Paxos, Monerium and CoinVertible have and the CMTAT token lacks.

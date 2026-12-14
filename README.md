@@ -66,6 +66,7 @@ The RuleEngine pin is a **release candidate**: its `version()` string reports `3
 > **Audit status of the pinned versions.** Only CMTAT **v3.0.0** has had a formal external audit (Halborn). CMTAT's README states that v3.1.0, v3.2.0 and **v3.3.0, the version compared here, have not**, and that anyone deploying them in production must carry out their own security assessment and audit.
 >
 > * RuleEngine's 3.0.0 line has not been audited; ABDK audited v1.0.2 in 2022.
+> * **Planned:** CMTA states that Halborn is auditing the latest RuleEngine and Rules releases in December 2026, with the resulting fixes planned for release in January 2027. Until those releases ship, the pinned RuleEngine v3.0.0-rc7 and Rules v0.7.0 remain unaudited.
 > * Rules, SnapshotEngine, CMTAT-Factory, CMTAT-LayerZero and private-CMTAT-aztec state that they have not undergone an audit.
 > * `CMTAT-ACE` states that it has had **no formal audit**, only static analysis and AI review; `CMTAT-CCIP` is unaudited testnet tooling derived from Chainlink's examples repository.
 > * CMTAT-Confidential was audited by OpenZeppelin, but that audit did not cover the underlying CMTAT library.
@@ -503,7 +504,7 @@ At 11.3 KiB it is the smallest CMTAT deployment version, though not the smallest
 
 - **The comparable configuration is Standard or Permit + RuleEngine + Rules**, which matches USDC and Monerium on compliance and supply control, though not on USDC's ERC-3009, ERC-1271 `permit` and foreign-token rescue, nor on Monerium's signature-gated recovery, and adds composable rule stacking that neither offers, at a reported 22.6–23.5 KiB plus two external contracts (roughly double Light's footprint).
 
-- **None of that configuration is audited.** CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0 each state that they have not been formally audited (§1.1). The audited CMTAT v3.0.0 is no substitute: on it `RuleMintAllowance` lets every mint pass, and `RuleBlacklist`, `RuleSanctionsList` and `RuleERC2980` do not screen the minter or burner, because v3.0.0 sends mint and burn to the rules without the caller's address (§5).
+- **None of that configuration is audited.** CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0 each state that they have not been formally audited (§1.1). A Halborn audit of the latest RuleEngine and Rules releases is under way, with fixes planned for January 2027. The audited CMTAT v3.0.0 is no substitute: on it `RuleMintAllowance` lets every mint pass, and `RuleBlacklist`, `RuleSanctionsList` and `RuleERC2980` do not screen the minter or burner, because v3.0.0 sends mint and burn to the rules without the caller's address (§5).
 
 - Several features are not available in any configuration and must be built by the issuer, among them **ERC-3009**, **ERC-1271** `permit` for smart accounts, **per-minter rate limiting**, **foreign-token rescue**, a **two-step admin handover** on the token, and **yield accrual** (full list in §10.2). Only ERC-3009 has a published plan, as a dedicated deployment version in [CMTAT issue #346](https://github.com/CMTA/CMTAT/issues/346).
 
