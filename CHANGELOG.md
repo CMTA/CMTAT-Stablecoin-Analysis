@@ -99,6 +99,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Changed
 
+- CoinVertible: EURCV and USDCV were upgraded on 2026-11-18 to implementation `0xdd97c532…`; its verified source is identical to the `0xF4ccC80C…` analysed except for the three `immutable` operator addresses. Links and pins now cite the new implementation, and the EURCV proxy (`0x5F7827FD…`) is listed next to USDCV's (`0x5422374B…`), which was previously labelled as CoinVertible's only proxy.
+
 - `README.md` §9: the non-EVM row reads N.A. in the Light, CMTAT and Companion columns, which describe the EVM Solidity deployment versions; a note points to §10.3 for CMTAT's implementations on other chains.
 
 - British spelling (`-ise`) throughout the deliverables; formal names such as Recognized Smart Contract and the CMTA Tokenized Shares certification mark keep theirs.
