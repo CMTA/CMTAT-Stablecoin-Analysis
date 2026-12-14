@@ -29,11 +29,16 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Fixed
 
-- `README.md` §4 no longer credits CMTAT `Permit` and Wyoming with ERC-1271: both inherit OpenZeppelin `ERC20Permit`, which verifies with `ECDSA.recover` only. ERC-1271 joins the §10.2 gaps (USDC, Paxos and Monerium support it).
+- `README.md` §4: Monerium's `permit` is OpenZeppelin's ECDSA-only implementation; ERC-1271 serves only its signature-gated `burn` and `recover`, so its ERC-1271 cell is now ⚠ and §10.2 no longer lists it.
+- `README.md` §8 no longer says Paxos rescues foreign tokens in the prose under the table, matching the table and §10.2.
+- `README.md` §7 and §10.2: CoinVertible's two-step operator handover takes effect only through an upgrade to an implementation carrying the new operators, since the operators are `immutable`.
+- `README.md` §10.3 repeats that CMTAT-Confidential's OpenZeppelin audit did not cover the underlying CMTAT library.
+
+- `README.md` §4 no longer credits CMTAT `Permit` and Wyoming with ERC-1271: both inherit OpenZeppelin `ERC20Permit`, which verifies with `ECDSA.recover` only. ERC-1271 `permit` joins the §10.2 gaps; USDC and Paxos support it.
 - `README.md` §8 and §10.2 no longer list Paxos as able to rescue foreign tokens: `reclaimToken` only sweeps the token's own balance held at its address.
 - `README.md` §5: Monerium's `_maxMintAllowance` caps the value of one allowance, not the supply; the max-supply cell is now ✘.
 - `README.md` §8: USDC's `version()` is the EIP-712 domain version and Wyoming's returns the initializer counter; both cells are now ⚠.
-- `README.md` §9 and §10: six of the seven stablecoins are on more than one chain; CoinVertible's EURCV is issued separately on Ethereum, Solana, the XRP Ledger and Stellar, with no bridge.
+- `README.md` §9 and §10: all seven stablecoins are on more than one chain. CoinVertible's EURCV is issued separately on Ethereum, Solana, the XRP Ledger and Stellar, with no bridge; EURR runs on Ethereum and Polygon.
 - `README.md` §10.4 no longer calls Light "the smallest deployment in the set": USDT's deployed bytecode is 10.8 KiB against Light's 11.3 KiB.
 - `README.md` §10 internal contradictions resolved.
   - §10.1 credits EURR with a max-supply cap, as §5 does.
