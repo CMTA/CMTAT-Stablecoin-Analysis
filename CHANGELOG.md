@@ -23,6 +23,87 @@ See [https://semver.org](https://semver.org)
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+## [0.2.0] - Unreleased
+
+Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0.
+
+### Fixed
+
+- `README.md` corrections from a full read.
+  - §1.1 no longer calls CMTAT-Confidential a non-Solidity implementation (it is Solidity with Zama FHE), and lists Canton and Cardano with the non-EVM work instead of saying they are not used.
+  - §6 no longer calls Light's baseline features "found in all stablecoins": Monerium has no pause.
+  - §10.3 no longer says every reviewed stablecoin is tied to one bridge: CoinVertible issues separately on each chain.
+
+- `README.md` §4: Monerium's `permit` is OpenZeppelin's ECDSA-only implementation; ERC-1271 serves only its signature-gated `burn` and `recover`, so its ERC-1271 cell is now ⚠ and §10.2 no longer lists it.
+- `README.md` §8 no longer says Paxos rescues foreign tokens in the prose under the table, matching the table and §10.2.
+- `README.md` §7 and §10.2: CoinVertible's two-step operator handover takes effect only through an upgrade to an implementation carrying the new operators, since the operators are `immutable`.
+- `README.md` §10.3 repeats that CMTAT-Confidential's OpenZeppelin audit did not cover the underlying CMTAT library.
+
+- `README.md` §4 no longer credits CMTAT `Permit` and Wyoming with ERC-1271: both inherit OpenZeppelin `ERC20Permit`, which verifies with `ECDSA.recover` only. ERC-1271 `permit` joins the §10.2 gaps; USDC and Paxos support it.
+- `README.md` §8 and §10.2 no longer list Paxos as able to rescue foreign tokens: `reclaimToken` only sweeps the token's own balance held at its address.
+- `README.md` §5: Monerium's `_maxMintAllowance` caps the value of one allowance, not the supply; the max-supply cell is now ✘.
+- `README.md` §8: USDC's `version()` is the EIP-712 domain version and Wyoming's returns the initializer counter; both cells are now ⚠.
+- `README.md` §9 and §10: all seven stablecoins are on more than one chain. CoinVertible's EURCV is issued separately on Ethereum, Solana, the XRP Ledger and Stellar, with no bridge; EURR runs on Ethereum and Polygon.
+- `README.md` §10.4 no longer calls Light "the smallest deployment in the set": USDT's deployed bytecode is 10.8 KiB against Light's 11.3 KiB.
+- `README.md` §10 internal contradictions resolved.
+  - §10.1 credits EURR with a max-supply cap, as §5 does.
+  - §10.4 adds EURR to the `permit` row.
+  - §10.4 no longer says the comparable configuration matches USDC and Monerium "feature for feature", and no longer counts "four things" Light lacks.
+- `README.md` §1.3: an Etherscan dump captures one implementation contract, or two for EURR.
+- `README.md` §9: the non-EVM row now covers code in the vendored source only, so USDT is ✘ like the other tokens whose non-EVM code is not vendored here.
+
+- `README.md` §4 no longer calls ERC-3009 "the one signature standard both Circle and Paxos ship": both also ship ERC-2612 `permit`.
+- `README.md` §6 states the EURR policy-cycle risk precisely.
+  - `_validateParentPolicy` blocks a policy naming itself as its parent but not a longer loop, and `isAuthorized` only climbs to the parent for an address not listed in the current policy.
+  - A cycle therefore exhausts gas only for addresses listed in none of its policies — under a blacklist, nearly every holder — rather than failing every transfer, as v0.1.0 stated.
+- `README.md` §6 describes ACE Lite as *replacing* the RuleEngine with the PolicyEngine; the v0.1.0 wording ("swaps the RuleEngine for the PolicyEngine") was misread in review as the reverse.
+- `README.md` §8 says Monerium *could* use a beacon and Paxos *could not*; "Monerium qualifies" was misread in review as Monerium already having fleet upgrades.
+
+### Added
+
+- `README.md` lists the Canton and Cardano CMTAT work. The §9 non-EVM row no longer calls Canton external.
+  - Canton: an experimental Daml reference implementation, `CMTAT-Canton` `v0.1.0`.
+  - Cardano: the Cardano Foundation's `cpt-rwa-ch-cmta-reference` Aiken contracts. On 6 October 2026 CMTA's Expert Committee recognised them as a Recognized Smart Contract for tokenized shares, usable in lieu of the CMTAT reference implementation. No Witness Labs audited them, with the CIP-113 base layer out of scope; the pinned commit carries the recognised scripts.
+  - `CMTAT-Cardano`: CMTA's equivalency assessments of the Cardano codebases.
+
+- `README.md` §1.1 and §10.4 record CMTA's plan: Halborn audits the latest RuleEngine and Rules releases in December 2026, with fixes planned for January 2027; the pinned versions stay marked as unaudited.
+
+- `README.md` §1.1 states the audit status of every pinned component: only CMTAT v3.0.0 has a formal audit, the recommended configuration (CMTAT v3.3.0, RuleEngine rc7, Rules v0.7.0) is unaudited, and CMTAT-Confidential's OpenZeppelin audit excluded the underlying CMTAT library. §10.4 repeats it.
+- `README.md` §8 says what survives `deactivateContract()`: forced transfer and Light's forced burn stay available, so an enforcer can still sweep a frozen position.
+- `README.md` §10.2 lists the two-step admin handover that Paxos, Monerium and CoinVertible have and the CMTAT token lacks.
+
+- `README.md` §3.1 states that Light is not fully conformant with the CMTAT framework: it lacks `terms`, which the CMTAT specification lists among the mandatory functionalities; CMTA plans to add it to Light in v3.4.0. §2 and §10.4 carry the same caveat.
+- `README.md` §5 warns that `RuleMintAllowance` needs CMTAT v3.3: on v3.0.0, the last audited release, `mint` reaches the rules without the minter's address and every mint passes.
+- `README.md` §5 lists `RuleIssuanceCap`, new in Rules v0.7.0: a lifetime cap on cumulative issuance per token, which burns do not restore and which does not bound a single minter.
+
+### Changed
+
+- `README.md` §1.3 states why the Wyoming comparison keeps the LayerZero design after FRNT's move to Chainlink CCIP: it remains a worked example of a LayerZero integration, the bridge CMTAT-LayerZero targets.
+
+- **Breaking (paths):** the third-party sources move under one `vendor/` folder: `vendor-stablecoins/` → `vendor/stablecoins/` and `vendor-chainlink/` → `vendor/chainlink/`; links and paths in every document follow.
+  - `README.md` no longer names the folder in its prose: §8, §10.3 and §10.4 say "the reviewed stablecoins", and §10.3 is retitled "CMTAT features no reviewed stablecoin has", which changes its anchor.
+- The 12 CMTA submodules under `cmtat/` are replaced by one submodule, CMTA's `cmtat-analysis` workspace (`v0.1.0`, `20b8d6b`), which pins them as nested submodules; local paths move to `cmtat/EVM/…`, `cmtat/CMTAT-EXTEND/…`, `cmtat/confidentiality/…` and `cmtat/blockchain/…`.
+  - `git submodule update --init --recursive` now fetches about 30 nested repositories, including standards repositories this analysis does not use.
+- Pinned sources moved forward: CMTAT `v3.3.0-rc3` → `v3.3.0`, RuleEngine `v3.0.0-rc6` → `v3.0.0-rc7`, Rules `v0.6.0` → `v0.7.0`, private-CMTAT-aztec `61f4220` → `v0.5.0`+3 (`531d3ec`); the other CMTA pins are unchanged.
+  - Between the two CMTAT pins the production code changes only in NatSpec and in one `EnumerableSet` call in `HolderListModule` (`at` → `pos`), so every CMTAT claim and cited line holds; the reported sizes of Standard and Permit grow to 22.6 and 23.5 KiB, and Light stays at 11.3 KiB.
+  - RuleEngine's rule loop moves from `RuleEngineBase.sol:166` to `:169`; its behaviour is unchanged.
+  - Rules now lists 17 rule contracts (15 rules plus ERC-3643 variants of `RuleMaxTotalSupply` and `RuleChainlinkPoR`); the README quotes none of the restriction codes v0.7.0 renumbered.
+
+- New title, "Using CMTAT for Stablecoin Issuance", with a subtitle naming the seven issuers, Bridge included.
+- The prose moves to a more formal register throughout, following the review: each section opens with a full sentence, run-in heads end with a colon, and "here" becomes "reviewed" where it refers to the stablecoins.
+- Headings renamed: §1.2 "Third-party dependencies", §1.3 "Reviewed stablecoins", §2 "Implications: Light cannot use the companion contracts", §3 "The CMTA stack", §3.1 "What Light contains"; the §3 project table's column "What it owns" becomes "Description" and §10.4's "Cost of fixing it" becomes "Solution via CMTAT".
+- "CMTA stack" and "CMTA ecosystem" are used consistently for the token together with its companion projects, since "CMTAT" alone names the token.
+- Table cells that do not apply now read "N.A." instead of "—", and the symbol legend defines it; USDT's empty Roles cell now reads "single `owner`".
+- "Variant" becomes "deployment version" for CMTAT builds; CMTAT-ACE and SnapshotEngine builds, which are not CMTAT deployment versions, are called builds or contracts.
+- Em dashes used as parentheticals inside a sentence are replaced by colons, commas, semicolons or brackets; the dash remains only between a label and its description.
+- "Out-of-band" is replaced by an explicit statement that the cross-chain stablecoins obtain deterministic addresses, if at all, through off-chain deployment processes.
+
+### Removed
+
+- **Breaking (paths):** the Etherscan copies of CoinVertible, EURR (token and `AuthRegistry`) and USDT are no longer stored in the repository: `vendor/stablecoins/cv_eth_…`, `eurr/` and `usdt_eth_…` are gone.
+  - `README.md`, `vendor/stablecoins/README.md` and `SUMMARY.md` now cite each contract's verified source on Etherscan by implementation address, which any reader can open.
+  - The file guides in `vendor/stablecoins/README.md` remain; their paths are those of Etherscan's verified-source tab.
+
 ## [0.1.0] - 2026-08-27
 
 First release.
