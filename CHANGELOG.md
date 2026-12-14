@@ -29,6 +29,11 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Fixed
 
+- `README.md` corrections from a full read.
+  - §1.1 no longer calls CMTAT-Confidential a non-Solidity implementation (it is Solidity with Zama FHE), and lists Canton and Cardano with the non-EVM work instead of saying they are not used.
+  - §6 no longer calls Light's baseline features "found in all stablecoins": Monerium has no pause.
+  - §10.3 no longer says every reviewed stablecoin is tied to one bridge: CoinVertible issues separately on each chain.
+
 - `README.md` §4: Monerium's `permit` is OpenZeppelin's ECDSA-only implementation; ERC-1271 serves only its signature-gated `burn` and `recover`, so its ERC-1271 cell is now ⚠ and §10.2 no longer lists it.
 - `README.md` §8 no longer says Paxos rescues foreign tokens in the prose under the table, matching the table and §10.2.
 - `README.md` §7 and §10.2: CoinVertible's two-step operator handover takes effect only through an upgrade to an implementation carrying the new operators, since the operators are `immutable`.
