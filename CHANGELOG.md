@@ -23,7 +23,7 @@ See [https://semver.org](https://semver.org)
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-14
 
 Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTAT v3.3.0, RuleEngine v3.0.0-rc7 and Rules v0.7.0.
 
