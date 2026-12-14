@@ -336,25 +336,22 @@ Additional compliance features are found in `Rules`: shared blacklists, sanction
 * **EURR is most similar to CMTAT's model:** EURR's registry is `immutable`, so the contract itself cannot be swapped, only the policy id the token queries. Its `parentPolicyId` chain composes hierarchically, but the links must share a type and `isAuthorized` resolves a single membership question through them; it is a fallback lookup, not several kinds of check evaluated in turn.
 
 
-One transfer check, five designs:
+One transfer check, five designs. In the CMTA stack:
 
 ```mermaid
-flowchart TB
-    subgraph S1["In-token only: Light, USDT"]
-        A1["transfer"] --> A2["frozen or blacklisted address?<br/>checked inside the token"]
-    end
-    subgraph S2["Ordered rule list: CMTAT with RuleEngine"]
-        B1["transfer"] --> B2["RuleEngine"] --> B3["rule 1, rule 2 ... rule n<br/>first non-zero code rejects"]
-    end
-    subgraph S3["Single hook: Monerium, Wyoming"]
-        C1["transfer"] --> C2["one validator or access registry<br/>swappable, not stackable"]
-    end
-    subgraph S4["Policy-id registry: EURR"]
-        D1["transfer"] --> D2["AuthRegistry.isAuthorized(policyId, address)<br/>parent chain of the same type"]
-    end
-    subgraph S5["Per-selector policies: CMTAT-ACE"]
-        E1["protected call"] --> E2["PolicyEngine<br/>ordered policies per function selector"]
-    end
+flowchart LR
+    A1["CMTAT Light<br/>transfer"] --> A2["token checks pause<br/>and frozen addresses"]
+    B1["CMTAT with RuleEngine<br/>transfer"] --> B2["RuleEngine"] --> B3["rule 1 ... rule n<br/>first non-zero code rejects"]
+    C1["CMTAT-ACE<br/>protected call"] --> C2["PolicyEngine"] --> C3["policies attached to<br/>this function selector"]
+```
+
+In the reviewed stablecoins:
+
+```mermaid
+flowchart LR
+    D1["USDT<br/>transfer"] --> D2["token checks pause<br/>and its blacklist"]
+    E1["Monerium, Wyoming<br/>transfer"] --> E2["one validator or access registry<br/>swappable, not stackable"]
+    F1["EURR<br/>transfer"] --> F2["AuthRegistry"] --> F3["isAuthorized(policyId, address)<br/>parent chain of the same type"]
 ```
 
 **CMTAT has three compliance architectures:** Beyond in-token enforcement and the RuleEngine, `CMTAT-ACE` routes protected calls through Chainlink's ACE `PolicyEngine`, where compliance is a list of policies attached per function selector and changed by governance rather than by upgrade. Two builds are available:
