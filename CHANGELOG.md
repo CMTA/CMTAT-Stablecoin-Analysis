@@ -29,6 +29,14 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Fixed
 
+- `README.md` corrections from a cell-by-cell check of every section against the pinned code.
+  - CMTAT: 28 modules, not 25; mint and burn are not blocked by pause (only by deactivation), so the "allowed while paused" cells are now ✔ for Light, CMTAT and USDT; ERC-1404 and ERC-7802 are absent from Debt as well as Allowlist, and ERC-2771 from Permit, Debt and DebtEngine; Allowlist cannot attach a RuleEngine.
+  - Light implements the token-side parts of ERC-3643, ERC-7943 and ERC-7551, not plain ERC-20 only.
+  - Upgradeability: CMTAT-Factory deploys proxies only; `PROXY_UPGRADE_ROLE` exists only in the UUPS deployment version, other proxies are upgraded by the proxy admin or beacon owner; deactivation can be reverted by a proxy upgrade and requires a pause first.
+  - Debt and DebtEngine store coupon terms but pay nothing; `RuleIdentityRegistry` screens CMTAT transfers through the RuleEngine; CMTAT-CCIP needs `CCIPModule` and mint/burn rights rather than ERC-7802; CMTAT-CCIP and CMTAT-LayerZero were built against earlier CMTAT releases.
+  - Stablecoins: Wyoming seizes with `recoverTokens` and has nine roles; Monerium's seizure is a holder-signed `burn` and its token has no `CONTRACT_ID`; EURR's `wrap` mints without a role or cap and its `UNWRAPPER_ROLE` is unused; Paxos mints only to whitelisted recipients and its cross-chain audit covers LayerZero, not CCIP; USDT's `issue` / `redeem` ignore pause and `deprecate()` forwards six functions; EURR's policy chaining is a union of lists, not overrides.
+  - Compiler versions, role counts, the §10 gap tables, a broken Aztec link and several symbols aligned with the code.
+
 - `README.md` §3 and §9: since CMTAT v3.3.0 only the Snapshot, Debt and DebtEngine deployment versions can attach a SnapshotEngine (`SnapshotEngineModule` moved from `0_CMTATBaseCommon` to `0_CMTATBaseSnapshot`); in v3.0.0 every deployment version except Light could.
 
 - `README.md` corrections from a full read.
@@ -90,6 +98,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 - `README.md` §5 lists `RuleIssuanceCap`, new in Rules v0.7.0: a lifetime cap on cumulative issuance per token, which burns do not restore and which does not bound a single minter.
 
 ### Changed
+
+- `README.md` §9: the non-EVM row reads N.A. in the Light, CMTAT and Companion columns, which describe the EVM Solidity deployment versions; a note points to §10.3 for CMTAT's implementations on other chains.
 
 - British spelling (`-ise`) throughout the deliverables; formal names such as Recognized Smart Contract and the CMTA Tokenized Shares certification mark keep theirs.
 
