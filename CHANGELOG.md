@@ -73,6 +73,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Changed
 
+- `README.md` §1.3 states why the Wyoming comparison keeps the LayerZero design after FRNT's move to Chainlink CCIP: it remains a worked example of a LayerZero integration, the bridge CMTAT-LayerZero targets.
+
 - **Breaking (paths):** the third-party sources move under one `vendor/` folder: `vendor-stablecoins/` → `vendor/stablecoins/` and `vendor-chainlink/` → `vendor/chainlink/`; links and paths in every document follow.
   - `README.md` no longer names the folder in its prose: §8, §10.3 and §10.4 say "the reviewed stablecoins", and §10.3 is retitled "CMTAT features no reviewed stablecoin has", which changes its anchor.
 - The 12 CMTA submodules under `cmtat/` are replaced by one submodule, CMTA's `cmtat-analysis` workspace (`v0.1.0`, `20b8d6b`), which pins them as nested submodules; local paths move to `cmtat/EVM/…`, `cmtat/CMTAT-EXTEND/…`, `cmtat/confidentiality/…` and `cmtat/blockchain/…`.

@@ -108,7 +108,7 @@ Etherscan's verified source covers **implementation** contracts only (one, or tw
 
 > **Monerium:** Monerium's token documentation lists only **EURe** and **GBPe** ([docs.monerium.com/tokens](https://docs.monerium.com/tokens/)), so **USDe** and **ISKe** may no longer be issued. The contracts are a single `Token.sol` deployed behind four proxies, so this does not affect the code analysed below; readers should nonetheless not assume that all four tokens are equally current.
 >
-> **Wyoming (`frontier-stable-token`):** The Commission announced a migration from LayerZero to **Chainlink CCIP** in August 2026 ([press release](https://www.prnewswire.com/news-releases/wyoming-stable-token-commission-migrates-to-chainlink-ccip-for-enhanced-operational-security-302854502.html)). This snapshot reflects the LayerZero architecture; every FRNT / wFRNT cross-chain statement below therefore describes the OFT design, not the one now in production.
+> **Wyoming (`frontier-stable-token`):** The Commission announced a migration from LayerZero to **Chainlink CCIP** in August 2026 ([press release](https://www.prnewswire.com/news-releases/wyoming-stable-token-commission-migrates-to-chainlink-ccip-for-enhanced-operational-security-302854502.html)). This snapshot reflects the LayerZero architecture; every FRNT / wFRNT cross-chain statement below therefore describes the OFT design, not the one now in production. The LayerZero comparison is kept on purpose: FRNT remains a worked example of a stablecoin integrated with LayerZero, which is the bridge CMTAT-LayerZero targets.
 
 ## 2. How to read the tables
 
