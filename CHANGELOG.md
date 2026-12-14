@@ -61,9 +61,12 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Added
 
+- `README.md` states how the seven stablecoins were chosen: production stablecoins on EVM chains whose contract source is public and whose issuer is regulated or a public body.
+- `README.md` gains a "Possible next steps" section: regulatory mapping, gas benchmarks, more stablecoins, and the follow-up of the Halborn audit of RuleEngine and Rules.
+
 - `README.md` lists the Canton and Cardano CMTAT work. The §9 non-EVM row no longer calls Canton external.
   - Canton: an experimental Daml reference implementation, `CMTAT-Canton` `v0.1.0`.
-  - Cardano: the Cardano Foundation's `cpt-rwa-ch-cmta-reference` Aiken contracts. On 6 October 2026 CMTA's Expert Committee recognised them as a Recognized Smart Contract for tokenized shares, usable in lieu of the CMTAT reference implementation. No Witness Labs audited them, with the CIP-113 base layer out of scope; the pinned commit carries the recognised scripts.
+  - Cardano: the Cardano Foundation's `cpt-rwa-ch-cmta-reference` Aiken contracts. On 6 October 2026 CMTA's Expert Committee recognised them as a Recognized Smart Contract for tokenised shares, usable in lieu of the CMTAT reference implementation. No Witness Labs audited them, with the CIP-113 base layer out of scope; the pinned commit carries the recognised scripts.
   - `CMTAT-Cardano`: CMTA's equivalency assessments of the Cardano codebases.
 
 - `README.md` §1.1 and §10.4 record the planned audit: Halborn audits the latest RuleEngine and Rules releases in December 2026, with fixes planned for January 2027; the pinned versions stay marked as unaudited.
@@ -77,6 +80,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 - `README.md` §5 lists `RuleIssuanceCap`, new in Rules v0.7.0: a lifetime cap on cumulative issuance per token, which burns do not restore and which does not bound a single minter.
 
 ### Changed
+
+- British spelling (`-ise`) throughout the deliverables; formal names such as Recognized Smart Contract and the CMTA Tokenized Shares certification mark keep theirs.
 
 - `README.md` §1.3 states why the Wyoming comparison keeps the LayerZero design after FRNT's move to Chainlink CCIP: it remains a worked example of a LayerZero integration, the bridge CMTAT-LayerZero targets.
 
