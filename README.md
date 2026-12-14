@@ -48,21 +48,21 @@ This comparison uses the token standard, the seven companion projects and the FH
 
 | Project | Role | Tag | Commit | Date | Solidity |
 | --- | --- | --- | --- | --- | --- |
-| CMTAT | Solidity implementation of the CMTAT framework | `v3.3.0` | `08b4fd0` | 2026-11-04 | 0.8.38 |
-| RuleEngine | transfer-restriction controller | `v3.0.0-rc7` | `b41b9b6` | 2026-10-16 | ^0.8.27 (compiled 0.8.37) |
-| Rules | 17 rule contracts: 15 rules plus ERC-3643 variants of two | `v0.7.0` | `492f7a5` | 2026-10-28 | 0.8.38 |
-| SnapshotEngine | on-chain balance snapshots | `v0.5.0` | `aa08935` | 2026-06-09 | 0.8.34 |
-| CMTAT-Factory | CREATE2 proxy factories | `v0.5.0` | `46ca1ec` | 2026-08-26 | 0.8.36 |
-| CMTAT-LayerZero | LayerZero V2 OFT adapters | `v0.2.0`+1 | `e57ca4f` | 2026-02-16 | 0.8.33 |
-| CMTAT-ACE | Chainlink ACE policy-engine token builds | `v0.3.0` | `34fcb41` | 2026-06-26 | 0.8.30 and 0.8.26 |
-| CMTAT-CCIP | Chainlink CCIP deployment scripts | *(untagged)* | `c4f946d` | 2025-12-01 | 0.8.30 |
-| CMTAT-Confidential | Zama FHE confidential version | `v1.0.0` | `285ed93` | 2026-07-10 | 0.8.34 |
-| private-CMTAT-aztec | private CMTAT on the Aztec L2 (**prototype**) | `v0.5.0`+3 | `531d3ec` | 2026-10-05 | N.A. (Noir) |
-| CMTAT-Tezos-FA2 | CMTAT on Tezos, built on the FA2 standard | `v1.0`+1 | `8953de2` | 2023-02-23 | N.A. (SmartPy) |
-| CMTAT-Solana | **specification** for a CMTAT-compliant token on Solana | `v1.0.0` | `f8fdad8` | 2025-12-08 | N.A. (no code) |
-| CMTAT-Canton | CMTAT on Canton (**experimental**) | `v0.1.0` | `e82ab60` | 2026-05-23 | N.A. (Daml) |
-| CMTAT-Cardano | equivalency assessments of the Cardano codebases | `v0.2.0` | `ab8d303` | 2026-09-02 | N.A. (no code) |
-| cpt-rwa-ch-cmta-reference | Cardano Foundation contracts recognised by CMTA for tokenised shares | *(untagged)* | `aec81d6` | 2026-10-07 | N.A. (Aiken) |
+| [CMTAT](https://github.com/CMTA/CMTAT) | Solidity implementation of the CMTAT framework | `v3.3.0` | `08b4fd0` | 2026-11-04 | 0.8.38 |
+| [RuleEngine](https://github.com/CMTA/RuleEngine) | transfer-restriction controller | `v3.0.0-rc7` | `b41b9b6` | 2026-10-16 | ^0.8.27 (compiled 0.8.37) |
+| [Rules](https://github.com/CMTA/Rules) | 17 rule contracts: 15 rules plus ERC-3643 variants of two | `v0.7.0` | `492f7a5` | 2026-10-28 | 0.8.38 |
+| [SnapshotEngine](https://github.com/CMTA/SnapshotEngine) | on-chain balance snapshots | `v0.5.0` | `aa08935` | 2026-06-09 | 0.8.34 |
+| [CMTAT-Factory](https://github.com/CMTA/CMTAT-Factory) | CREATE2 proxy factories | `v0.5.0` | `46ca1ec` | 2026-08-26 | 0.8.36 |
+| [CMTAT-LayerZero](https://github.com/CMTA/CMTAT-LayerZero) | LayerZero V2 OFT adapters | `v0.2.0`+1 | `e57ca4f` | 2026-02-16 | 0.8.33 |
+| [CMTAT-ACE](https://github.com/CMTA/CMTAT-ACE) | Chainlink ACE policy-engine token builds | `v0.3.0` | `34fcb41` | 2026-06-26 | 0.8.30 and 0.8.26 |
+| [CMTAT-CCIP](https://github.com/CMTA/CMTAT-CCIP) | Chainlink CCIP deployment scripts | *(untagged)* | `c4f946d` | 2025-12-01 | 0.8.30 |
+| [CMTAT-Confidential](https://github.com/CMTA/CMTAT-Confidential) | Zama FHE confidential version | `v1.0.0` | `285ed93` | 2026-07-10 | 0.8.34 |
+| [private-CMTAT-aztec](https://github.com/CMTA/private-CMTAT-aztec) | private CMTAT on the Aztec L2 (**prototype**) | `v0.5.0`+3 | `531d3ec` | 2026-10-05 | N.A. (Noir) |
+| [CMTAT-Tezos-FA2](https://github.com/CMTA/CMTAT-Tezos-FA2) | CMTAT on Tezos, built on the FA2 standard | `v1.0`+1 | `8953de2` | 2023-02-23 | N.A. (SmartPy) |
+| [CMTAT-Solana](https://github.com/CMTA/CMTAT-Solana) | **specification** for a CMTAT-compliant token on Solana | `v1.0.0` | `f8fdad8` | 2025-12-08 | N.A. (no code) |
+| [CMTAT-Canton](https://github.com/CMTA/CMTAT-Canton) | CMTAT on Canton (**experimental**) | `v0.1.0` | `e82ab60` | 2026-05-23 | N.A. (Daml) |
+| [CMTAT-Cardano](https://github.com/CMTA/CMTAT-Cardano) | equivalency assessments of the Cardano codebases | `v0.2.0` | `ab8d303` | 2026-09-02 | N.A. (no code) |
+| [cpt-rwa-ch-cmta-reference](https://github.com/CMTA/cpt-rwa-ch-cmta-reference) | Cardano Foundation contracts recognised by CMTA for tokenised shares | *(untagged)* | `aec81d6` | 2026-10-07 | N.A. (Aiken) |
 
 The RuleEngine pin is a **release candidate**: its `version()` string reports `3.0.0-rc7`, matching the tag. CMTAT is pinned at the final `v3.3.0` release.
 
