@@ -4,7 +4,7 @@ This directory collects the source of several production stablecoins, used as re
 
 Two kinds of directories live here:
 
-* **Git submodules** — upstream repositories, pinned to a commit (see `../.gitmodules`).
+* **Git submodules** — upstream repositories, pinned to a commit (see `../../.gitmodules`).
 * **Etherscan dumps** — verified source of a deployed implementation, downloaded through Etherscan with the [MetaSuites](https://chromewebstore.google.com/detail/metasuites-builders-swiss/) extension (BlockSec). These are snapshots of a *single* implementation contract, not full repos.
 
 | Directory | Issuer / token(s) | Kind | Pinned at |
@@ -190,4 +190,4 @@ Notable design points: `SafeMath`, `Ownable`, `Pausable` and `BlackList` inlined
 ## See also
 
 * [`SUMMARY.md`](./SUMMARY.md) — feature-by-feature comparison across all of the above, with CMTAT.
-* `../cmtat/` — CMTA's `cmtat-analysis` workspace, holding the CMTAT repositories as nested submodules (`EVM/CMTAT`, `EVM/RuleEngine`, `EVM/Rules`, `EVM/utility/` for CMTAT-Factory and SnapshotEngine, `EVM/cross-chain-bridge/CMTAT-LayerZero`, `confidentiality/CMTAT-Confidential`).
+* `../../cmtat/` — CMTA's `cmtat-analysis` workspace, holding the CMTAT repositories as nested submodules (`EVM/CMTAT`, `EVM/RuleEngine`, `EVM/Rules`, `EVM/utility/` for CMTAT-Factory and SnapshotEngine, `EVM/cross-chain-bridge/CMTAT-LayerZero`, `confidentiality/CMTAT-Confidential`).

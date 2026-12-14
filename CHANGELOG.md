@@ -44,6 +44,8 @@ Applies the external review of v0.1.0 and moves the CMTA sources forward to CMTA
 
 ### Changed
 
+- **Breaking (paths):** the third-party sources move under one `vendor/` folder: `vendor-stablecoins/` → `vendor/stablecoins/` and `vendor-chainlink/` → `vendor/chainlink/`; links and paths in every document follow.
+  - `README.md` no longer names the folder in its prose: §8, §10.3 and §10.4 say "the reviewed stablecoins", and §10.3 is retitled "CMTAT features no reviewed stablecoin has", which changes its anchor.
 - The 12 CMTA submodules under `cmtat/` are replaced by one submodule, CMTA's `cmtat-analysis` workspace (`v0.1.0`, `20b8d6b`), which pins them as nested submodules; local paths move to `cmtat/EVM/…`, `cmtat/CMTAT-EXTEND/…`, `cmtat/confidentiality/…` and `cmtat/blockchain/…`.
   - `git submodule update --init --recursive` now fetches about 30 nested repositories, including standards repositories this analysis does not use.
 - Pinned sources moved forward: CMTAT `v3.3.0-rc3` → `v3.3.0`, RuleEngine `v3.0.0-rc6` → `v3.0.0-rc7`, Rules `v0.6.0` → `v0.7.0`, private-CMTAT-aztec `61f4220` → `v0.5.0`+3 (`531d3ec`); the other CMTA pins are unchanged.

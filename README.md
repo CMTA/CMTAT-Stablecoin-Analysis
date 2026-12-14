@@ -8,7 +8,7 @@
 
 **CMTAT** (CMTA Token) is its open-source, blockchain-agnostic **security-token framework**, which defines the functions used to tokenise financial instruments, presented as a feature set rather than a single codebase: global pause, permanent deactivation, account and partial-balance freeze, controlled mint/burn, forced transfer, pluggable transfer validation, on-chain legal documents and optional cross-chain entry points. The feature set has been implemented or specified for several chains: in Solidity for the EVM, in SmartPy on Tezos FA2, in Noir on Aztec, as a Zama FHE confidential version, and as a written specification for Solana.
 
-**This comparison covers Ethereum and the EVM.** On the CMTAT side, it examines the [Solidity reference implementation](https://github.com/CMTA/CMTAT), which extends [ERC-20](https://eips.ethereum.org/EIPS/eip-20) and is modular: 25 modules assembled into 21 deployment versions, standalone or upgradeable, supplemented by seven companion projects that extend the token externally. Each stablecoin reviewed is likewise an EVM deployment. The non-EVM CMTAT work is listed in [§10.3](#103-cmtat-features-no-stablecoin-in-vendor-stablecoins-has) but not compared feature by feature.
+**This comparison covers Ethereum and the EVM.** On the CMTAT side, it examines the [Solidity reference implementation](https://github.com/CMTA/CMTAT), which extends [ERC-20](https://eips.ethereum.org/EIPS/eip-20) and is modular: 25 modules assembled into 21 deployment versions, standalone or upgradeable, supplemented by seven companion projects that extend the token externally. Each stablecoin reviewed is likewise an EVM deployment. The non-EVM CMTAT work is listed in [§10.3](#103-cmtat-features-no-reviewed-stablecoin-has) but not compared feature by feature.
 
 This document compares **CMTAT**, feature by feature, with seven production stablecoin codebases whose source is vendored in the [`CMTA/CMTAT-Stablecoin-Analysis`](https://github.com/CMTA/CMTAT-Stablecoin-Analysis) repository: Circle (**USDC**, **EURC**), Paxos (**USDP**, **USDG**, **PYUSD**, **PAXG**), Monerium (**EURe**, **GBPe**, **USDe**, **ISKe**), the Wyoming Stable Token Commission (**FRNT**, **wFRNT**), SG-FORGE **CoinVertible** (**EURCV**, **USDCV**), Bridge/Stripe **EURR** (Revolut Euro) and Tether (**USDT**).
 
@@ -77,7 +77,7 @@ Every ACE policy named in this document (`VolumeRatePolicy`, `SecureMintPolicy`,
 
 ### 1.3 Reviewed stablecoins
 
-The [`vendor-stablecoins/`](./vendor-stablecoins/) directory contains four upstream repositories pinned as submodules and three verified-source dumps taken from Etherscan. The EURR dump captures two contracts: the token and the `AuthRegistry` to which it delegates compliance.
+The [`vendor/stablecoins/`](./vendor/stablecoins/) directory contains four upstream repositories pinned as submodules and three verified-source dumps taken from Etherscan. The EURR dump captures two contracts: the token and the `AuthRegistry` to which it delegates compliance.
 
 | Issuer | Token(s) | Kind | Tag | Commit / address | Date | Solidity |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ The [`vendor-stablecoins/`](./vendor-stablecoins/) directory contains four upstr
 | [Bridge](https://www.bridge.xyz/) (Stripe) | EURR — [Revolut Euro](https://www.revolut.com/en-SE/blog/post/revolut-stablecoins-eurr-eea/) | Etherscan dump | N.A. | token impl. `0xb6De5eAb…` + registry `0x73531fc8…` | dumped 2026-08-26 | ^0.8.24 |
 | [Tether](https://tether.to/en/) | USDT | Etherscan dump | N.A. | `0xdac17f95…` | dumped 2026-08-26 | 0.4.17 |
 
-Each Etherscan dump captures a single **implementation** contract, not a full repository: there are no tests, scripts or history. See [`vendor-stablecoins/README.md`](./vendor-stablecoins/README.md).
+Each Etherscan dump captures a single **implementation** contract, not a full repository: there are no tests, scripts or history. See [`vendor/stablecoins/README.md`](./vendor/stablecoins/README.md).
 
 > **This is a snapshot, not the live on-chain state.** Every statement below about a stablecoin describes the source pinned in the table above as at the date shown; the deployed contracts may since have changed.
 >
@@ -295,7 +295,7 @@ Additional compliance features are found in `Rules`: shared blacklists, sanction
 * The registry is addressed by **policy id**, and both ids are settable by the token admin, so one registry serves many policies and the token chooses which governs transfers and which governs minting. This is closer to CMTAT-ACE's per-selector model than to Monerium's single validator.
 * Its storage still carries `__DEPRECATED_blockedList` and `__DEPRECATED_mintRecipientList`, indicating that V3 moved these lists out of the token.
 
-The [`AuthRegistry`](./vendor-stablecoins/eurr/) code itself determines what the policies mean:
+The [`AuthRegistry`](./vendor/stablecoins/eurr/) code itself determines what the policies mean:
 
 * A policy is typed `WHITELIST` or `BLACKLIST`, so EURR operates as whichever type its configured policy specifies. `isAuthorized` returns `policyType == WHITELIST` for a listed account and `policyType == BLACKLIST` for an unlisted one: allow-by-default under a blacklist, deny-by-default under a whitelist. The same token code is an allowlist or a blocklist depending on a policy id its admin can change.
 * **Policies chain:** A policy may name a `parentPolicyId` of the same type; an account not found in the child is looked up in the parent, recursively. That composes hierarchies (a base list plus per-product overrides), which none of the other externalised designs here can express.
@@ -308,7 +308,7 @@ Chaining has a cost: `_validateParentPolicy` stops a policy naming itself as its
 
 The reviewed stablecoin equivalents also destroy a balance, but none of them does so by transferring to the zero address, and none is a general-purpose seizure tool:
 
-* **They take no destination:** [`wipeFrozenAddress(address)`](https://github.com/paxosglobal/paxos-token-contracts/blob/674ac1046a0a40bfd2b6b892192998af9ac3b171/contracts/PaxosTokenV2.sol#L289) and [`destroyBlackFunds(address)`](./vendor-stablecoins/usdt_eth_0xdac17f958d2ee523a2206206994597c13d831ec7_code/TetherToken.sol#L287) zero the balance and decrement total supply directly; CoinVertible's [`wipeFrozenAddress`](./vendor-stablecoins/cv_eth_0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b_code/contracts/smartCoin/SmartCoin.sol#L90) calls `_burn`. Paxos and CoinVertible emit `Transfer(addr, address(0), balance)` as the conventional burn event; USDT emits only `DestroyedBlackFunds`, so its burns are invisible to an indexer watching `Transfer`.
+* **They take no destination:** [`wipeFrozenAddress(address)`](https://github.com/paxosglobal/paxos-token-contracts/blob/674ac1046a0a40bfd2b6b892192998af9ac3b171/contracts/PaxosTokenV2.sol#L289) and [`destroyBlackFunds(address)`](./vendor/stablecoins/usdt_eth_0xdac17f958d2ee523a2206206994597c13d831ec7_code/TetherToken.sol#L287) zero the balance and decrement total supply directly; CoinVertible's [`wipeFrozenAddress`](./vendor/stablecoins/cv_eth_0xf4ccc80c4b831a0d8d1414f2aca82a3d760ff05b_code/contracts/smartCoin/SmartCoin.sol#L90) calls `_burn`. Paxos and CoinVertible emit `Transfer(addr, address(0), balance)` as the conventional burn event; USDT emits only `DestroyedBlackFunds`, so its burns are invisible to an indexer watching `Transfer`.
 * **They take no amount:** All three wipe the holder's entire balance. `forcedTransfer` takes a `value`, so a CMTAT enforcer can destroy part of a position.
 * **All three require the account to be frozen or blacklisted first**, which `forcedTransfer` does not; on that precondition, Light's `forcedBurn` is closer to the models in the reviewed stablecoins than the deployment versions that replace it.
 
@@ -350,7 +350,7 @@ This section covers deployment patterns, upgrade authority and end-of-life. Ligh
 | Version exposed on-chain | <strong><span style="color: #1e7e34; font-size: 1.25em;">&#x2714;</span></strong> `version()` | <strong><span style="color: #1e7e34; font-size: 1.25em;">&#x2714;</span></strong> | <strong><span style="color: #b26a00; font-size: 1.25em;">&#x26A0;</span></strong> `VersionModule` in all but CMTAT-LayerZero | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b26a00; font-size: 1.25em;">&#x26A0;</span></strong> `CONTRACT_ID()` | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #1e7e34; font-size: 1.25em;">&#x2714;</span></strong> `version()` | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> |
 | Irreversible shutdown | <strong><span style="color: #1e7e34; font-size: 1.25em;">&#x2714;</span></strong> `deactivateContract()` | <strong><span style="color: #1e7e34; font-size: 1.25em;">&#x2714;</span></strong> | N.A. | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b00020; font-size: 1.25em;">&#x2718;</span></strong> | <strong><span style="color: #b26a00; font-size: 1.25em;">&#x26A0;</span></strong> `deprecate()` | <strong><span style="color: #b26a00; font-size: 1.25em;">&#x26A0;</span></strong> `completeMigrationToWrapped()` is one-way |
 
-**Reading:** Light offers almost every feature in the table and can use the CMTAT-Factory companion. The factory gives a Light deployment two capabilities that no stablecoin in `vendor-stablecoins/` has:
+**Reading:** Light offers almost every feature in the table and can use the CMTAT-Factory companion. The factory gives a Light deployment two capabilities that none of the reviewed stablecoins has:
 
 * **beacon-proxy fleet upgrades** — one beacon holds one implementation for many proxies, so a single upgrade moves the whole fleet. The benefit depends on running several tokens *and* on their ability to share one implementation; the two multi-token issuers reviewed fall on opposite sides of that line:
   * **Monerium could use one.** There is a single [`src/Token.sol`](https://github.com/monerium/smart-contracts/blob/514bee7548e754012ee97bb9b9043cb5f3408292/src/Token.sol), and identity arrives as initializer arguments (`initialize(string name, string symbol, address _validator)`), so EURe, GBPe, USDe and ISKe are four proxies over identical bytecode. It runs them on UUPS instead, upgrading each separately.
@@ -440,7 +440,7 @@ The table below lists the features absent from every CMTAT deployment version **
 | **Forced *transfer*, on Light** | Paxos, CoinVertible (freeze → wipe) | Not a stack-wide gap: every non-Light deployment version gets seizure *and* burn from `forcedTransfer` alone, since `address(0)` as destination burns. Light is the exception: it has `forcedBurn` and no way to move a position elsewhere. |
 | **Timelock shipped with the token** | Paxos | No CMTA project ships one. OpenZeppelin's `TimelockController` can be integrated directly, making this the least costly gap to close. |
 
-### 10.3 CMTAT features no stablecoin in `vendor-stablecoins/` has
+### 10.3 CMTAT features no reviewed stablecoin has
 
 * **ERC-1404 restriction codes** and pre-trade `canTransfer` / `detectTransferRestriction` views — every stablecoin reviewed reverts instead.
 * **Composable rule stacking** — Monerium and Wyoming each have *one* pluggable hook; RuleEngine runs an ordered list of them.
@@ -466,7 +466,7 @@ The table below lists the features absent from every CMTAT deployment version **
 * **Compliance as runtime configuration** (CMTAT-ACE) — an ordered list of *heterogeneous* policies attached, detached and reordered by governance per function selector. Monerium and Wyoming can swap their single hook, and **EURR goes furthest of the stablecoins here**: `setTransferPolicyId` / `setMintRecipientPolicyId` repoint screening at a different policy, and a policy admin can re-chain with `modifyParentPolicy`, all without an upgrade.
   * EURR cannot add a *different kind* of check: `_validateParentPolicy` requires every link in a chain to share the parent's type, and `isAuthorized` only ever resolves address membership, so a volume cap or a trading-hours window cannot be added without modifying the token.
 
-* **Trading-hours windows** (`IntervalPolicy`) and **per-holder rolling volume caps** (`VolumeRatePolicy`) — neither has any counterpart in `vendor-stablecoins/`, and neither is in the token: both are available to a CMTAT deployment only through **CMTAT-ACE**, which is a separate token build on a heavier CMTAT base and needs Chainlink's `PolicyEngine` deployed alongside it. Not available to Light.
+* **Trading-hours windows** (`IntervalPolicy`) and **per-holder rolling volume caps** (`VolumeRatePolicy`) — neither has any counterpart among the reviewed stablecoins, and neither is in the token: both are available to a CMTAT deployment only through **CMTAT-ACE**, which is a separate token build on a heavier CMTAT base and needs Chainlink's `PolicyEngine` deployed alongside it. Not available to Light.
 * **CMTAT is a token that can be recomposed rather than forked.** CMTAT's 25 modules and layered base chain mean an issuer can assemble a deployment version that matches their requirements, and an integrator can add features CMTAT does not provide, as `SnapshotEngine` and `CMTAT-ACE` do. The stablecoins reviewed are fixed inheritance chains; Paxos's diamond facets are the most similar design, but they are Paxos's own facets, not a kit anyone else builds with.
 * **Mutable `name` / `symbol`** post-deployment.
 
@@ -479,7 +479,7 @@ CMTAT offers **Light** to issuers who want a minimal contract rather than the fu
 * five independently grantable roles instead of one `owner`;
 * batch operations and pre-trade `canTransfer` views;
 * permanent deactivation and mutable `name` / `symbol`;
-* through CMTAT-Factory, beacon upgrades and CREATE2 addresses that no stablecoin in `vendor-stablecoins/` has.
+* through CMTAT-Factory, beacon upgrades and CREATE2 addresses that none of the reviewed stablecoins has.
 
 At 11.3 KiB it is also the smallest deployment in the set. It does not, however, carry `terms`, the mandatory reference to legally required documentation (§3.1): an issuer that must reference its legal documentation on-chain needs a heavier deployment version until v3.4.0.
 
@@ -502,8 +502,8 @@ At 11.3 KiB it is also the smallest deployment in the set. It does not, however,
 
 * [CMTAT](https://github.com/CMTA/CMTAT) — the reference Solidity implementation of the CMTA Token.
 * [cmta.ch](https://cmta.ch/) — the Capital Markets and Technology Association, which publishes the standard.
-* [`vendor-stablecoins/README.md`](./vendor-stablecoins/README.md) — per-directory guide to each stablecoin codebase and its main files.
-* [`vendor-stablecoins/SUMMARY.md`](./vendor-stablecoins/SUMMARY.md) — stablecoin-to-stablecoin comparison.
+* [`vendor/stablecoins/README.md`](./vendor/stablecoins/README.md) — per-directory guide to each stablecoin codebase and its main files.
+* [`vendor/stablecoins/SUMMARY.md`](./vendor/stablecoins/SUMMARY.md) — stablecoin-to-stablecoin comparison.
 * [`cmtat/EVM/Rules/README.md`](https://github.com/CMTA/Rules/blob/492f7a5a3f42c8e2436ab0dbf162c1c5cc915855/README.md) — the rule catalogue and restriction codes.
 * [`cmtat/EVM/RuleEngine/README.md`](https://github.com/CMTA/RuleEngine/blob/b41b9b69b46185510823655f61eab385d70f5dd8/README.md) — engine architecture and token-binding model.
 * [`cmtat/EVM/cross-chain-bridge/CMTAT-LayerZero/README.md`](https://github.com/CMTA/CMTAT-LayerZero/blob/e57ca4f076e44ed5a08fdfce9379e2a82925d7cf/README.md) — OFT adapter selection and deployment guide.

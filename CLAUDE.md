@@ -26,8 +26,8 @@ Nothing here is compiled, deployed or tested — the deliverables are Markdown d
 
 ## Key concepts
 
-- **The deliverables are the four Markdown files.** Everything under `cmtat/` and `vendor-stablecoins/` is read-only evidence.
-- **Never edit anything inside `cmtat/` or `vendor-stablecoins/`** (except `vendor-stablecoins/README.md` and `vendor-stablecoins/SUMMARY.md`, which are ours). Those trees are submodules and upstream source dumps; a change there is either lost on the next `submodule update` or silently misrepresents the evidence.
+- **The deliverables are the four Markdown files.** Everything under `cmtat/` and `vendor/` is read-only evidence.
+- **Never edit anything inside `cmtat/` or `vendor/`** (except `vendor/stablecoins/README.md` and `vendor/stablecoins/SUMMARY.md`, which are ours). Those trees are submodules and upstream source dumps; a change there is either lost on the next `submodule update` or silently misrepresents the evidence.
 - **Every claim must be traced to the pinned source.** Upstream documentation is *not* an acceptable source — CMTAT's own `doc/technical/stablecoin.md` contains 14 verified errors, catalogued in `stablecoin-doc-issue.md`. When a document and the code disagree, the code wins and the discrepancy gets recorded.
 - **State non-verification explicitly.** Claims that could not be checked against the tree (contract sizes, tokens not vendored here such as Benji and BUIDL) belong in a "Not verified" section, never asserted inline.
 - **The three CMTAT columns.** Comparison tables split CMTAT into `Light` / `CMTAT` / `Companion` because the features are not co-located: `Light` is the stablecoin-oriented variant (`0_CMTATBaseCore`, 11.3 KiB); `CMTAT` is any heavier variant; `Companion` is a separate CMTA project extending the token (RuleEngine, Rules, SnapshotEngine, CMTAT-Factory, CMTAT-LayerZero, CMTAT-ACE, CMTAT-CCIP).
@@ -45,18 +45,19 @@ doc/
 ├── script/convert_links_for_pdf.sh   rewrites relative links to pinned GitHub links before PDF export
 └── specification/            cover page (.odg/.pdf) and archived PDF releases
 draft/                        local, git-ignored working notes (see below)
-vendor-stablecoins/
-├── README.md                 per-directory guide to each vendored stablecoin and its main files
-├── SUMMARY.md                stablecoin-to-stablecoin comparison (no CMTAT focus)
-├── stablecoin-evm/           [submodule] Circle — USDC, EURC (Solidity 0.6.12, transparent proxy)
-├── paxos-token-contracts/    [submodule] Paxos — USDP, USDG, PYUSD, PAXG (facets, SupplyControl, rate limits)
-├── monerium-smart-contracts/ [submodule] Monerium — EURe/GBPe/USDe/ISKe (UUPS, IValidator hook, no pause)
-├── frontier-stable-token/    [submodule] Wyoming — FRNT/wFRNT (Fireblocks ERC-20F, LayerZero OFT, Solana)
-├── cv_eth_0xf4ccc80c…_code/    [Etherscan dump] SG-FORGE CoinVertible — EURCV, USDCV (SmartCoin.sol)
-├── eurr/                       [Etherscan dumps] Bridge/Stripe EURR — the token AND its AuthRegistry
-└── usdt_eth_0xdac17f95…_code/  [Etherscan dump] Tether USDT (TetherToken.sol, Solidity 0.4.17)
-vendor-chainlink/
-└── chainlink-ace/            [submodule] Chainlink ACE PolicyEngine + policy library (v1.2.0+1) — the policies CMTAT-ACE attaches
+vendor/                       third-party sources, read-only evidence
+├── stablecoins/
+│   ├── README.md             per-directory guide to each vendored stablecoin and its main files
+│   ├── SUMMARY.md            stablecoin-to-stablecoin comparison (no CMTAT focus)
+│   ├── stablecoin-evm/           [submodule] Circle — USDC, EURC (Solidity 0.6.12, transparent proxy)
+│   ├── paxos-token-contracts/    [submodule] Paxos — USDP, USDG, PYUSD, PAXG (facets, SupplyControl, rate limits)
+│   ├── monerium-smart-contracts/ [submodule] Monerium — EURe/GBPe/USDe/ISKe (UUPS, IValidator hook, no pause)
+│   ├── frontier-stable-token/    [submodule] Wyoming — FRNT/wFRNT (Fireblocks ERC-20F, LayerZero OFT, Solana)
+│   ├── cv_eth_0xf4ccc80c…_code/  [Etherscan dump] SG-FORGE CoinVertible — EURCV, USDCV (SmartCoin.sol)
+│   ├── eurr/                     [Etherscan dumps] Bridge/Stripe EURR — the token AND its AuthRegistry
+│   └── usdt_eth_0xdac17f95…_code/ [Etherscan dump] Tether USDT (TetherToken.sol, Solidity 0.4.17)
+└── chainlink/
+    └── chainlink-ace/            [submodule] Chainlink ACE PolicyEngine + policy library (v1.2.0+1) — the policies CMTAT-ACE attaches
 cmtat/                        [submodule] CMTA/cmtat-analysis v0.1.0 — CMTA's workspace, every CMTA repository as a nested submodule
 ├── EVM/
 │   ├── CMTAT/                the token standard (v3.3.0) — deployment versions in contracts/deployment/
@@ -84,17 +85,17 @@ Versions above are the pins recorded in the indexes; `git submodule status --rec
 - **CMTAT inheritance chain:** `cmtat/EVM/CMTAT/contracts/modules/[0-8]_CMTATBase*.sol` — the digit is the level, and it decides which deployment variant gets which module.
 - **CMTAT deployment variants:** `cmtat/EVM/CMTAT/contracts/deployment/` — `light/`, `permit/`, `allowlist/`, `snapshot/`, `ERC1363/`, `ERC7551/`, `holderList/`, `debt/`, plus `CMTATStandardStandalone.sol`, `CMTATStandardUpgradeable.sol`, `CMTATUpgradeableUUPS.sol`.
 - **The rule catalogue:** `cmtat/EVM/Rules/README.md` §"The rules" — 16 rules with their ERC-1404 restriction codes.
-- **The ACE policy catalogue:** `vendor-chainlink/chainlink-ace/packages/policy-management/src/policies/` holds the policy sources; `cmtat/CMTAT-EXTEND/CMTAT-ACE/README.md` §"Compliance Policies" maps them to CMTAT selectors. Which address a policy keys on depends on the **extractor** configured for that selector (`cmtat/CMTAT-EXTEND/CMTAT-ACE/contracts/modules/chainlink-ace/custom/`), so read the extractor before asserting what a policy bounds.
+- **The ACE policy catalogue:** `vendor/chainlink/chainlink-ace/packages/policy-management/src/policies/` holds the policy sources; `cmtat/CMTAT-EXTEND/CMTAT-ACE/README.md` §"Compliance Policies" maps them to CMTAT selectors. Which address a policy keys on depends on the **extractor** configured for that selector (`cmtat/CMTAT-EXTEND/CMTAT-ACE/contracts/modules/chainlink-ace/custom/`), so read the extractor before asserting what a policy bounds.
 - **Upstream comparison under review:** `cmtat/EVM/CMTAT/doc/technical/stablecoin.md` and the tokenized-fund table in `cmtat/EVM/CMTAT/doc/README.md` §"CMTAT for tokenized market funds".
 - **Version pins:** `git submodule status`, and the table in `README.md` §2.
 
 ## Common commands
 
 ```bash
-git submodule update --init --recursive          # populate cmtat/ and vendor-stablecoins/ (required before any analysis; cmtat/ pulls ~30 nested repositories)
+git submodule update --init --recursive          # populate cmtat/ and vendor/ (required before any analysis; cmtat/ pulls ~30 nested repositories)
 git submodule status --recursive                 # nested pins, including cmtat/EVM/CMTAT, RuleEngine and Rules
 git submodule status                             # authoritative version pins for README.md section 2
-git -C vendor-stablecoins/<name> log -1 --format='%h %ad'    # date a specific vendored source
+git -C vendor/stablecoins/<name> log -1 --format='%h %ad'    # date a specific vendored source
 ```
 
 Verification helpers used while editing the deliverables:
@@ -123,6 +124,6 @@ python3 ~/.claude/skills/check-markdown-linebreaks/check_linebreaks.py CLAUDE.md
 - **CMTA house style in the deliverables:** a CMTAT build is a "deployment version", never a "variant"; "CMTA stack" / "CMTA ecosystem" names the token together with its companions, since "CMTAT" alone names the token; an em dash only separates a label from its description (`**Term** — definition`), never a parenthetical inside a sentence; cells that do not apply read "N.A.".
 - **Name the contract, not just the project.** A `Companion` cell says `Rules RuleMintAllowance`, not "the Rules library".
 - **Cite paths as `file_path:line_number`** when pointing at evidence, so the reference stays clickable and checkable.
-- **Markdown prose is never hard-wrapped** — one line per bullet or paragraph, everywhere: `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md` and all four deliverables (`README.md`, `stablecoin-doc-issue.md`, `vendor-stablecoins/README.md`, `vendor-stablecoins/SUMMARY.md`). A hard wrap always breaks mid-sentence somewhere, and no column width avoids it. Verify with `python3 ~/.claude/skills/check-markdown-linebreaks/check_linebreaks.py --expect=one-line-per-block <files>`; reflow a file with `--unwrap` and commit that on its own, never mixed with substantive edits.
+- **Markdown prose is never hard-wrapped** — one line per bullet or paragraph, everywhere: `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md` and all four deliverables (`README.md`, `stablecoin-doc-issue.md`, `vendor/stablecoins/README.md`, `vendor/stablecoins/SUMMARY.md`). A hard wrap always breaks mid-sentence somewhere, and no column width avoids it. Verify with `python3 ~/.claude/skills/check-markdown-linebreaks/check_linebreaks.py --expect=one-line-per-block <files>`; reflow a file with `--unwrap` and commit that on its own, never mixed with substantive edits.
 - **Corrections to upstream documentation go in `stablecoin-doc-issue.md`**, one numbered section each, with location, quoted claim, code evidence and a suggested fix — not scattered through `README.md`.
 - **No build, test or lint step exists at the root.** If a claim needs compiling to verify, say so and mark it unverified rather than adding tooling to this repository.
